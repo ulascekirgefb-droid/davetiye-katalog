@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Haute Couture — Ceylin & Emir | Moda Dergisi Lookbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="studio-backdrop" aria-hidden="true">
+    <div class="studio-meta">
+      <span class="studio-tag">KONSEPT 06 / ELEGANT • HAUTE COUTURE</span>
+      <h2>Atelier Couture Lookbook</h2>
+      <p>Paris moda evi sadeliği, iki yana açılan saten kapı ve Roma rakamlı yatay sayfa çevirme deneyimi.</p>
+      <a href="../index.html" class="studio-back-link">← Koleksiyona Dön</a>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <main class="phone-frame" id="phoneFrame">
+
+      <!-- TWIN SATIN CURTAIN DOORS -->
+      <section class="curtain-cover" id="curtainCover" aria-label="Couture Kapı Açılışı">
+        <div class="door left-door"></div>
+        <div class="door right-door"></div>
+
+        <div class="curtain-center" id="curtainCenter">
+          <div class="crest-frame">
+            <span class="crest-monogram">C <em>&amp;</em> E</span>
+          </div>
+          <p class="crest-date">XIV · XI · MMXXVII</p>
+          <button class="couture-open-btn" id="openCoutureBtn" type="button">DAVETİYEYİ ARALA</button>
+        </div>
+      </section>
+
+      <!-- HORIZONTAL LOOKBOOK SPREADS (NO VERTICAL SCROLL) -->
+      <div class="lookbook-shell">
+        <header class="lb-header">
+          <a href="../index.html" class="lb-back">←</a>
+          <span class="lb-brand">ATELIER CEYLİN &amp; EMİR</span>
+          <span class="lb-roman" id="romanPage">I / IV</span>
+        </header>
+
+        <div class="spreads-viewport">
+          <div class="spreads-track" id="spreadsTrack">
+
+            <!-- SPREAD I: MONOGRAM & DATE -->
+            <section class="spread">
+              <div class="arch-border">
+                <span class="micro">İSTANBUL • ÇIRAĞAN</span>
+                <h1 class="couture-title">Ceylin<br><em>&amp;</em><br>Emir</h1>
+                <div class="thin-rule"></div>
+                <p class="spread-quote">Zarafetin, sükûnetin ve ömürlük bir sözün akşamı.</p>
+                <span class="roman-date">14 KASIM 2027 • 19:30</span>
+              </div>
+            </section>
+
+            <!-- SPREAD II: HOROLOGY COUNTDOWN & FAMILIES -->
+            <section class="spread">
+              <div class="spread-inner">
+                <span class="micro">GERİ SAYIM</span>
+                <div class="horology-ring">
+                  <div class="horology-main">
+                    <strong id="cdDays">--</strong>
+                    <span>GÜN KALDI</span>
+                  </div>
+                  <div class="horology-sub">
+                    <span><em id="cdHours">--</em> sa</span>
+                    <span><em id="cdMins">--</em> dk</span>
+                    <span><em id="cdSecs">--</em> sn</span>
+                  </div>
+                </div>
+                <div class="families-couture">
+                  <div>
+                    <small>GELİN AİLESİ</small>
+                    <strong>Aylin &amp; Tarık SOYKAN</strong>
+                  </div>
+                  <div>
+                    <small>DAMAT AİLESİ</small>
+                    <strong>Berrin &amp; Levent AKSOY</strong>
+                  </div>
+                </div>
+                <button class="couture-btn" id="calBtn" type="button">TAKVİME KAYDET</button>
+              </div>
+            </section>
+
+            <!-- SPREAD III: SALON & TABBED DETAILS -->
+            <section class="spread">
+              <div class="spread-inner">
+                <span class="micro">MEKAN &amp; DETAYLAR</span>
+                <h2 class="salon-name">Çırağan Palace<br><em>Kempinski</em></h2>
+
+                <div class="couture-tabs">
+                  <button type="button" class="c-tab active" data-tab="mekan">Mekân</button>
+                  <button type="button" class="c-tab" data-tab="akis">Akış</button>
+                  <button type="button" class="c-tab" data-tab="kiyafet">Kıyafet</button>
+                </div>
+
+                <div class="tab-panel" id="tab-mekan">
+                  <p>Çırağan Cd. No:32, Beşiktaş / İstanbul — Mabeyn Balo Salonu.</p>
+                  <div class="c-btn-row">
+                    <a class="couture-btn" href="https://maps.google.com/?q=Ciragan+Palace+Kempinski+Istanbul" target="_blank" rel="noopener">Harita ↗</a>
+                    <button class="couture-outline" id="copyBtn" type="button">Kopyala</button>
+                  </div>
+                </div>
+
+                <div class="tab-panel hidden" id="tab-akis">
+                  <ul class="c-flow">
+                    <li><span>19:30</span> Şampanya Karşılama</li>
+                    <li><span>20:30</span> Nikâh Töreni</li>
+                    <li><span>21:15</span> Gala Yemeği</li>
+                    <li><span>23:00</span> Orkestra &amp; Dans</li>
+                  </ul>
+                </div>
+
+                <div class="tab-panel hidden" id="tab-kiyafet">
+                  <p><strong>Formal / Black Tie.</strong> Fildişi, siyah, şampanya ve bronz tonları önerilir.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- SPREAD IV: EMBOSSED RSVP -->
+            <section class="spread">
+              <div class="spread-inner">
+                <span class="micro">LÜTFEN CEVAP VERİNİZ</span>
+                <h2 class="salon-name">Katılım <em>Onayı</em></h2>
+                <p class="rsvp-sub">1 Kasım 2027’ye kadar katılımınızı teyit etmenizi rica ederiz.</p>
+
+                <form id="coutureForm" class="c-form">
+                  <input type="text" id="cName" placeholder="Adınız Soyadınız" required>
+                  <select id="cGuests" aria-label="Davetli Sayısı">
+                    <option value="1 Kişi">1 Kişi — Katılıyorum</option>
+                    <option value="2 Kişi" selected>2 Kişi — Katılıyorum</option>
+                    <option value="Katılamıyorum">Maalesef Katılamıyorum</option>
+                  </select>
+                  <button type="submit" class="couture-btn">MÜHÜRLE &amp; GÖNDER</button>
+                </form>
+
+                <div class="sealed-card hidden" id="sealedCard">
+                  <span class="seal-mark">C &amp; E</span>
+                  <p id="sealedText"></p>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+        <!-- Bottom Roman Pagination -->
+        <footer class="lb-footer">
+          <button type="button" class="pg-btn" id="prevSpread">← ÖNCEKİ</button>
+          <div class="roman-dots" id="romanDots">
+            <button type="button" class="r-dot active" data-i="0">I</button>
+            <button type="button" class="r-dot" data-i="1">II</button>
+            <button type="button" class="r-dot" data-i="2">III</button>
+            <button type="button" class="r-dot" data-i="3">IV</button>
+          </div>
+          <button type="button" class="pg-btn" id="nextSpread">SONRAKİ →</button>
+        </footer>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="../shared/invite-utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

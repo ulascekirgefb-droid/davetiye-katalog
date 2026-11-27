@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Analog 35mm — Ada & Mert | Polaroid Deste Davetiye</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Mono:wght@400;500&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="studio-backdrop" aria-hidden="true">
+    <div class="studio-meta">
+      <span class="studio-tag">KONSEPT 05 / MODERN &amp; ANALOG</span>
+      <h2>Analog 35mm Polaroid</h2>
+      <p>Klasik kaydırma yerine fiziksel bir Polaroid kart destesi ve 35mm film şeridiyle gezilen modern, sıcak bir hikâye.</p>
+      <a href="../index.html" class="studio-back-link">← Koleksiyona Dön</a>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <main class="phone-frame" id="phoneFrame">
+
+      <!-- CAMERA SHUTTER INTRO -->
+      <section class="shutter-cover" id="shutterCover" aria-label="Analog Kamera Açılışı">
+        <div class="viewfinder-corners" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="vf-top">
+          <span>ISO 400</span>
+          <span class="rec-dot">● 35MM</span>
+          <span>EXP 05</span>
+        </div>
+
+        <div class="vf-center">
+          <div class="focus-reticle" aria-hidden="true"></div>
+          <p class="vf-kicker">BİR YAZ AKŞAMI HİKÂYESİ</p>
+          <h1 class="vf-names">ADA &amp; MERT</h1>
+          <p class="vf-date">04 . 09 . 2027 • BODRUM</p>
+        </div>
+
+        <button class="shutter-btn" id="shutterBtn" type="button" aria-label="Deklanşöre Bas">
+          <span class="shutter-inner"></span>
+        </button>
+        <p class="shutter-hint">DEKLANŞÖRE BAS &amp; KARELERİ AÇ</p>
+      </section>
+
+      <div class="flash-layer" id="flashLayer"></div>
+
+      <!-- DECK INTERFACE (NO VERTICAL SCROLL — INTERACTIVE POLAROID STACK) -->
+      <div class="deck-app">
+        <header class="deck-header">
+          <a href="../index.html" class="back-btn">← Vitrin</a>
+          <span class="frame-counter" id="frameCounter">KARE 01 / 05</span>
+        </header>
+
+        <div class="deck-arena" id="deckArena">
+
+          <!-- CARD 1: COVER POLAROID -->
+          <article class="polaroid active" data-index="0" style="--rot: -1.5deg">
+            <div class="photo-box photo-sun">
+              <svg viewBox="0 0 260 220" fill="none" aria-hidden="true">
+                <rect width="260" height="220" fill="#E9DFD1"/>
+                <circle cx="130" cy="96" r="48" fill="#D95D39"/>
+                <path d="M0 154 Q65 136 130 154 T260 154 V220 H0 Z" fill="#1D1B18"/>
+                <path d="M0 176 Q65 162 130 176 T260 176" stroke="#F5F0E8" stroke-width="1.2" stroke-opacity="0.5"/>
+                <text x="16" y="24" font-family="DM Mono, monospace" font-size="9" fill="#1D1B18" opacity="0.6">BODRUM • 18:30</text>
+              </svg>
+            </div>
+            <div class="caption-area">
+              <h2>Ada &amp; Mert</h2>
+              <p class="handwriting">“Gün batımında, en sevdiğimiz insanlarla evleniyoruz.”</p>
+              <span class="meta-line">04 EYLÜL 2027 • CUMARTESİ</span>
+            </div>
+          </article>
+
+          <!-- CARD 2: COUNTDOWN & DATE -->
+          <article class="polaroid" data-index="1" style="--rot: 1.8deg">
+            <div class="photo-box photo-dark">
+              <span class="film-stamp">FRAME 02A — SAVE THE DATE</span>
+              <div class="mini-cd">
+                <div><strong id="cdDays">--</strong><span>GÜN</span></div>
+                <div><strong id="cdHours">--</strong><span>SAAT</span></div>
+                <div><strong id="cdMins">--</strong><span>DK</span></div>
+                <div><strong id="cdSecs">--</strong><span>SN</span></div>
+              </div>
+              <button class="orange-btn" id="calBtn" type="button">Takvime Ekle (.ics)</button>
+            </div>
+            <div class="caption-area">
+              <h2>Büyük Gün</h2>
+              <p class="handwriting">Geri sayım başladı, bavullar hazır olsun!</p>
+              <span class="meta-line">04.09.2027 • SAAT 18:30</span>
+            </div>
+          </article>
+
+          <!-- CARD 3: SCHEDULE -->
+          <article class="polaroid" data-index="2" style="--rot: -1.2deg">
+            <div class="photo-box photo-paper">
+              <span class="film-stamp dark">FRAME 03A — AKIŞ</span>
+              <ul class="card-schedule">
+                <li><span>18:30</span> İskelede Karşılama</li>
+                <li><span>19:15</span> Gün Batımı Nikâhı</li>
+                <li><span>20:30</span> Uzun Masa Yemeği</li>
+                <li><span>22:30</span> Deniz Kenarı Parti</li>
+              </ul>
+            </div>
+            <div class="caption-area">
+              <h2>Akşam Planı</h2>
+              <p class="handwriting">Rahat ayakkabılar &amp; bol dans enerjisi.</p>
+              <span class="meta-line">KIYAFET: SUMMER CHIC</span>
+            </div>
+          </article>
+
+          <!-- CARD 4: VENUE -->
+          <article class="polaroid" data-index="3" style="--rot: 1.4deg">
+            <div class="photo-box photo-map">
+              <span class="film-stamp">FRAME 04A — 37.0344° N</span>
+              <h3>Maçakızı, Türkbükü</h3>
+              <p>Narçiçeği Sk. No:11, Göltürkbükü, Bodrum / Muğla</p>
+              <div class="card-btn-row">
+                <a class="orange-btn" href="https://maps.google.com/?q=Macakizi+Bodrum" target="_blank" rel="noopener">Harita ↗</a>
+                <button class="dark-outline-btn" id="copyBtn" type="button">Kopyala</button>
+              </div>
+            </div>
+            <div class="caption-area">
+              <h2>Buluşma Noktası</h2>
+              <p class="handwriting">Türkbükü koyunda iskeledeyiz.</p>
+              <span class="meta-line">BODRUM, MUĞLA</span>
+            </div>
+          </article>
+
+          <!-- CARD 5: RSVP POLAROID -->
+          <article class="polaroid" data-index="4" style="--rot: -0.8deg">
+            <div class="photo-box photo-paper">
+              <span class="film-stamp dark">FRAME 05A — LCV</span>
+              <form id="rsvpForm" class="card-form">
+                <input type="text" id="guestName" placeholder="Adınız Soyadınız" required>
+                <div class="pill-row">
+                  <button type="button" class="pill-opt active" data-val="Geliyorum">Geliyorum</button>
+                  <button type="button" class="pill-opt" data-val="Gelemiyorum">Gelemiyorum</button>
+                </div>
+                <button type="submit" class="orange-btn">Kareyi İmzala &amp; Gönder</button>
+              </form>
+              <p class="signed-msg hidden" id="signedMsg"></p>
+            </div>
+            <div class="caption-area">
+              <h2>Sizi Bekliyoruz</h2>
+              <p class="handwriting">Yanıtınızı bekliyoruz — Ada &amp; Mert</p>
+              <span class="meta-line">SON BİLDİRİM: 15 AĞUSTOS</span>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Bottom 35mm Film Strip Navigation -->
+        <nav class="film-strip" aria-label="Film Şeridi Navigasyonu">
+          <button type="button" class="nav-arrow" id="prevCardBtn" aria-label="Önceki Kare">←</button>
+          <div class="film-frames" id="filmFrames">
+            <button type="button" class="f-dot active" data-idx="0">01</button>
+            <button type="button" class="f-dot" data-idx="1">02</button>
+            <button type="button" class="f-dot" data-idx="2">03</button>
+            <button type="button" class="f-dot" data-idx="3">04</button>
+            <button type="button" class="f-dot" data-idx="4">05</button>
+          </div>
+          <button type="button" class="nav-arrow" id="nextCardBtn" aria-label="Sonraki Kare">→</button>
+        </nav>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="../shared/invite-utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

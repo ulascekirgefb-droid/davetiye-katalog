@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Aydınger Botanik — Mina & Deniz | Minimalist Davetiye</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="studio-backdrop" aria-hidden="true">
+    <div class="studio-meta">
+      <span class="studio-tag">KONSEPT 03 / AYDINGER BOTANİK</span>
+      <h2>Atelier Botanica</h2>
+      <p>Yarı saydam aydınger kâğıdı kaydırma açılışı, zeytin dalı çizimleri ve fısıltı gibi sade İskandinav-Japon dinginliği.</p>
+      <a href="../index.html" class="studio-back-link">← Koleksiyona Dön</a>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <main class="phone-frame" id="phoneFrame">
+
+      <!-- VELLUM (AYDINGER) TRANSLUCENT OVERLAY -->
+      <section class="vellum-stage" id="vellumStage" aria-label="Aydınger Kâğıdı Kapağı">
+        <!-- Underlying botanical print seen softly through vellum -->
+        <div class="under-print" aria-hidden="true">
+          <svg viewBox="0 0 260 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M130 330 C128 240, 124 150, 134 38" stroke="#2A362B" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M130 250 C96 235, 76 212, 66 184 C94 192, 116 214, 130 250Z" stroke="#2A362B" stroke-width="1" fill="#82917D" fill-opacity="0.16"/>
+            <path d="M129 190 C162 174, 184 152, 194 124 C166 134, 144 156, 129 190Z" stroke="#2A362B" stroke-width="1" fill="#82917D" fill-opacity="0.16"/>
+            <path d="M131 130 C102 118, 84 98, 76 74 C100 84, 118 102, 131 130Z" stroke="#2A362B" stroke-width="1" fill="#82917D" fill-opacity="0.12"/>
+            <path d="M133 88 C156 76, 172 60, 180 40 C158 48, 144 64, 133 88Z" stroke="#2A362B" stroke-width="1" fill="#82917D" fill-opacity="0.12"/>
+            <circle cx="130" cy="180" r="96" stroke="#2A362B" stroke-opacity="0.18" stroke-dasharray="2 5"/>
+          </svg>
+        </div>
+
+        <!-- Translucent Sliding Vellum Sheet -->
+        <div class="vellum-sheet" id="vellumSheet">
+          <div class="vellum-top">
+            <span>URLA BAĞ YOLU</span>
+            <span>21 . 08 . 2027</span>
+          </div>
+
+          <div class="vellum-center">
+            <span class="vellum-kicker">KIR DÜĞÜNÜ DAVETİYESİ</span>
+            <h1 class="vellum-names">Mina <em>&amp;</em> Deniz</h1>
+            <p class="vellum-note">Aydınger kâğıdını aralayın</p>
+          </div>
+
+          <div class="vellum-controls">
+            <div class="slider-track">
+              <input type="range" id="vellumSlider" min="0" max="100" value="0" aria-label="Aydınger kâğıdını kaydırın">
+              <div class="slider-hint">KAYDIRIN →</div>
+            </div>
+            <button class="vellum-tap-btn" id="vellumTapBtn" type="button">veya dokunarak açın</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN BOTANICAL SCROLL -->
+      <div class="botanic-scroll" id="botanicScroll">
+        <header class="botanic-header">
+          <a href="../index.html" class="nav-link">← Vitrin</a>
+          <span class="nav-monogram">M &amp; D</span>
+          <button class="sound-btn" id="ambientBtn" type="button" aria-label="Ortam sesi">Ses: Kapalı</button>
+        </header>
+
+        <!-- Hero -->
+        <section class="b-section b-hero">
+          <svg class="botanic-mark" viewBox="0 0 80 40" fill="none" aria-hidden="true">
+            <path d="M8 28 C28 28, 38 14, 40 6 C42 14, 52 28, 72 28" stroke="#2A362B" stroke-width="1" stroke-linecap="round"/>
+            <circle cx="40" cy="24" r="2.2" fill="#82917D"/>
+          </svg>
+          <p class="micro-label">BİRLİKTE BÜYÜYEN BİR HİKÂYE</p>
+          <h1 class="serif-title">Mina <em>&amp;</em> Deniz</h1>
+          <p class="serif-lead">Zeytin ağaçlarının gölgesinde, gün batımında bir araya geliyoruz.</p>
+
+          <div class="date-strip">
+            <span>21 AĞUSTOS 2027</span>
+            <span class="sep">/</span>
+            <span>CUMARTESİ • 18:00</span>
+          </div>
+        </section>
+
+        <!-- Quiet Countdown -->
+        <section class="b-section">
+          <p class="micro-label center">BULUŞMAMIZA KALAN</p>
+          <div class="quiet-countdown">
+            <div><strong id="cdDays">--</strong><span>Gün</span></div>
+            <div><strong id="cdHours">--</strong><span>Saat</span></div>
+            <div><strong id="cdMins">--</strong><span>Dakika</span></div>
+            <div><strong id="cdSecs">--</strong><span>Saniye</span></div>
+          </div>
+          <button class="olive-btn" id="calBtn" type="button">Takvime Ekle</button>
+        </section>
+
+        <!-- Families & Flow -->
+        <section class="b-section">
+          <p class="micro-label">AİLELERİMİZ</p>
+          <div class="families-grid">
+            <div>
+              <h3>Sema &amp; Orhan</h3>
+              <span>KAYA</span>
+            </div>
+            <div>
+              <h3>Nalan &amp; Cem</h3>
+              <span>DEMİR</span>
+            </div>
+          </div>
+
+          <div class="hairline"></div>
+
+          <p class="micro-label">GÜNÜN AKIŞI</p>
+          <div class="flow-list">
+            <div class="flow-row"><span>18:00</span><p>Bağda Karşılama &amp; Soğuk İçecekler</p></div>
+            <div class="flow-row"><span>19:00</span><p>Açık Hava Nikâh Töreni</p></div>
+            <div class="flow-row"><span>20:15</span><p>Uzun Masa Akşam Yemeği</p></div>
+            <div class="flow-row"><span>22:00</span><p>Yıldızların Altında Müzik</p></div>
+          </div>
+        </section>
+
+        <!-- Location -->
+        <section class="b-section">
+          <p class="micro-label">MEKAN</p>
+          <h2 class="venue-title">Od Urla Bağ Evi</h2>
+          <p class="venue-sub">Rüstem Mah. Süt Pınarı Mevkii, 2018/9 Sk. Urla / İzmir</p>
+          <div class="b-actions">
+            <a class="olive-btn" href="https://maps.google.com/?q=OD+Urla+Izmir" target="_blank" rel="noopener">Yol Tarifi ↗</a>
+            <button class="stone-btn" id="copyBtn" type="button">Adresi Kopyala</button>
+          </div>
+        </section>
+
+        <!-- Keepsake Wish Notes -->
+        <section class="b-section">
+          <p class="micro-label">DİLEK KARTLARI</p>
+          <p class="wish-intro">Çifte küçük bir not bırakın, hatıra panosunda yerini alsın.</p>
+          <form id="wishForm" class="wish-form">
+            <input type="text" id="wishAuthor" placeholder="Adınız" required>
+            <input type="text" id="wishText" placeholder="Dileğiniz..." required>
+            <button type="submit" class="olive-btn">Notu Bırak</button>
+          </form>
+          <div class="wish-wall" id="wishWall"></div>
+        </section>
+
+        <footer class="b-footer">
+          MİNA &amp; DENİZ — URLA, 2027
+        </footer>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="../shared/invite-utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

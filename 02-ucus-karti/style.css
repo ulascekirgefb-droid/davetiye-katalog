@@ -1,0 +1,705 @@
+:root {
+  --navy: #0D151C;
+  --navy-card: #14202B;
+  --navy-border: rgba(246, 243, 236, 0.12);
+  --bone: #F6F3EC;
+  --ink: #111921;
+  --muted: #8B9AA8;
+  --brass: #C99A5E;
+  --brass-dark: #A67B43;
+  --font-sans: 'Space Grotesk', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: #090F14;
+  color: var(--bone);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* Desktop Studio Backdrop */
+.studio-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 7vw;
+  background: radial-gradient(circle at 25% 20%, #192938 0%, #090F14 100%);
+  pointer-events: none;
+}
+
+.studio-meta {
+  max-width: 360px;
+  pointer-events: auto;
+}
+
+.studio-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--brass);
+  display: block;
+  margin-bottom: 14px;
+}
+
+.studio-meta h2 {
+  font-size: 2.3rem;
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.studio-meta p {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-bottom: 26px;
+}
+
+.studio-back-link {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--bone);
+  text-decoration: none;
+  border: 1px solid var(--navy-border);
+  padding: 10px 16px;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.studio-back-link:hover {
+  background: var(--bone);
+  color: var(--navy);
+}
+
+/* Stage & 9:16 Phone */
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+.phone-frame {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 100%;
+  max-height: 880px;
+  background: var(--navy);
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+}
+
+@media (min-width: 900px) {
+  .stage {
+    justify-content: flex-end;
+    padding-right: 11vw;
+  }
+  .phone-frame {
+    height: 90vh;
+    border-radius: 38px;
+    border: 8px solid #1E2B36;
+  }
+}
+
+@media (max-width: 899px) {
+  .studio-backdrop { display: none; }
+  .phone-frame {
+    max-width: 100vw;
+    max-height: 100dvh;
+    height: 100dvh;
+  }
+}
+
+/* =========================================
+   BOARDING PASS COVER & TEAR-OFF STUB
+   ========================================= */
+.boarding-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: var(--navy);
+  padding: 26px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: opacity 0.55s ease 0.45s, transform 0.65s ease 0.45s;
+}
+
+.boarding-cover.boarded {
+  opacity: 0;
+  transform: scale(0.96);
+  pointer-events: none;
+}
+
+.ticket-top {
+  background: var(--bone);
+  color: var(--ink);
+  border-radius: 20px 20px 6px 6px;
+  padding: 24px 22px 26px;
+  position: relative;
+}
+
+.ticket-airline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: #5C6773;
+  margin-bottom: 24px;
+}
+
+.dot-live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brass);
+}
+
+.class-tag {
+  margin-left: auto;
+  background: var(--ink);
+  color: var(--bone);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.6rem;
+}
+
+.route-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+
+.airport .code {
+  display: block;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.airport small {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  color: #6B7785;
+}
+
+.airport.right { text-align: right; }
+
+.route-line {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  color: var(--brass-dark);
+}
+
+.route-line .dash {
+  flex: 1;
+  border-top: 1.5px dashed rgba(17, 25, 33, 0.25);
+}
+
+.passenger-block {
+  padding: 18px 0;
+  border-top: 1px solid rgba(17, 25, 33, 0.1);
+  border-bottom: 1px solid rgba(17, 25, 33, 0.1);
+  margin-bottom: 18px;
+}
+
+.field-lbl {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: #6B7785;
+  margin-bottom: 4px;
+}
+
+.couple-title {
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.couple-sub {
+  font-size: 0.88rem;
+  color: #53606E;
+}
+
+.ticket-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.ticket-meta-grid strong {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+/* Stamp animation */
+.stamp-badge {
+  position: absolute;
+  top: 56%;
+  right: 22px;
+  border: 2.5px solid var(--brass-dark);
+  color: var(--brass-dark);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transform: rotate(-12deg) scale(1.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.boarding-cover.tearing .stamp-badge {
+  opacity: 0.92;
+  transform: rotate(-12deg) scale(1);
+}
+
+/* Perforation */
+.perforation {
+  position: relative;
+  height: 18px;
+  background: var(--bone);
+  display: flex;
+  align-items: center;
+}
+
+.perf-line {
+  width: 100%;
+  border-top: 2px dashed rgba(13, 21, 28, 0.24);
+  margin: 0 14px;
+}
+
+.notch {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--navy);
+  top: -2px;
+}
+
+.notch.left { left: -11px; }
+.notch.right { right: -11px; }
+
+/* Tear-off Stub */
+.ticket-stub {
+  background: var(--bone);
+  color: var(--ink);
+  border-radius: 6px 6px 20px 20px;
+  padding: 16px 22px 22px;
+  transform-origin: top left;
+  transition: transform 0.55s cubic-bezier(0.55, 0.055, 0.675, 0.19), opacity 0.45s ease;
+}
+
+.boarding-cover.tearing .ticket-stub {
+  transform: translate(18px, 64px) rotate(9deg);
+  opacity: 0;
+}
+
+.barcode {
+  height: 30px;
+  margin-bottom: 16px;
+  background: repeating-linear-gradient(
+    90deg,
+    #111921 0px, #111921 2px,
+    transparent 2px, transparent 5px,
+    #111921 5px, #111921 9px,
+    transparent 9px, transparent 11px,
+    #111921 11px, #111921 12px,
+    transparent 12px, transparent 16px
+  );
+  opacity: 0.78;
+}
+
+.tear-btn {
+  width: 100%;
+  background: var(--ink);
+  color: var(--bone);
+  border: none;
+  border-radius: 12px;
+  padding: 15px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tear-btn:hover {
+  background: var(--brass-dark);
+}
+
+/* =========================================
+   MAIN FLIGHT CONTENT
+   ========================================= */
+.flight-scroll {
+  height: 100%;
+  overflow-y: auto;
+  padding: 0 18px 34px;
+  scrollbar-width: none;
+}
+
+.flight-scroll::-webkit-scrollbar { display: none; }
+
+.flight-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(13, 21, 28, 0.9);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 2px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--navy-border);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.back-pill {
+  color: var(--bone);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.status-pill {
+  color: var(--brass);
+  border: 1px solid rgba(201, 154, 94, 0.4);
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.6rem;
+}
+
+.panel {
+  background: var(--navy-card);
+  border: 1px solid var(--navy-border);
+  border-radius: 18px;
+  padding: 20px 18px;
+  margin-bottom: 14px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: var(--brass);
+  margin-bottom: 10px;
+}
+
+.hero-names {
+  font-size: 2.35rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 10px;
+}
+
+.hero-copy {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+/* Split-Flap Board */
+.flap-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.flap-cell {
+  background: #0A1117;
+  border: 1px solid rgba(246, 243, 236, 0.1);
+  border-radius: 10px;
+  padding: 12px 4px;
+  text-align: center;
+  position: relative;
+}
+
+.flap-cell::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44%;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.flap-cell strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  color: var(--bone);
+  margin-bottom: 4px;
+}
+
+.flap-cell span {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: var(--brass);
+}
+
+/* Panel Head */
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--navy-border);
+}
+
+/* Itinerary */
+.itinerary {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.itinerary li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.itinerary .time {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--brass);
+  padding-top: 2px;
+}
+
+.itinerary strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.itinerary p {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Venue */
+.dest-name {
+  font-size: 1.45rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.dest-addr {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+
+.dress-chip {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--brass);
+  background: rgba(201, 154, 94, 0.1);
+  border: 1px solid rgba(201, 154, 94, 0.25);
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin-bottom: 16px;
+}
+
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Buttons */
+.brass-btn, .light-btn, .ghost-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  border-radius: 12px;
+  padding: 13px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.brass-btn {
+  background: var(--brass);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.light-btn {
+  background: var(--bone);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.ghost-btn {
+  background: transparent;
+  color: var(--bone);
+  border: 1px solid var(--navy-border);
+}
+
+.brass-btn:active, .light-btn:active, .ghost-btn:active {
+  transform: scale(0.985);
+}
+
+/* Check-In Form */
+.checkin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checkin-form input {
+  width: 100%;
+  background: #0B1219;
+  border: 1px solid var(--navy-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--bone);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  outline: none;
+}
+
+.checkin-form input:focus {
+  border-color: var(--brass);
+}
+
+.seat-select {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.seat-opt {
+  background: #0B1219;
+  border: 1px solid var(--navy-border);
+  border-radius: 10px;
+  padding: 10px 6px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.seat-opt.active {
+  background: rgba(201, 154, 94, 0.16);
+  border-color: var(--brass);
+  color: var(--brass);
+}
+
+.checkin-pass {
+  margin-top: 14px;
+  background: var(--bone);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.pass-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--brass-dark);
+  margin-bottom: 6px;
+}
+
+.checkin-pass strong {
+  display: block;
+  font-size: 1.05rem;
+  margin-bottom: 2px;
+}
+
+.checkin-pass small {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #53606E;
+}
+
+.hidden { display: none; }
+
+.flight-footer {
+  text-align: center;
+  padding: 12px 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.toast {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translate(-50%, 16px);
+  background: var(--bone);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 10px 16px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 40;
+  white-space: nowrap;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

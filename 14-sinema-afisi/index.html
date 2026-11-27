@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sinema Afişi — Derin & Bora | Gala Davetiyesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="studio-backdrop" aria-hidden="true">
+    <div class="studio-meta">
+      <span class="studio-tag">KONSEPT 14 / VİRAL • SİNEMA AFİŞİ</span>
+      <h2>Bir Aşk Filmi: Gala</h2>
+      <p>Altın saatler 35mm film karesi, festival afişi jeneriği, samimi davet dili ve kişiselleştirilmiş sinema bileti üreten LCV.</p>
+      <a href="../index.html" class="studio-back-link">← Koleksiyona Dön</a>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <main class="phone-frame" id="phoneFrame">
+
+      <!-- FULL-BLEED CINEMA POSTER COVER -->
+      <section class="poster-cover" id="posterCover" aria-label="Sinema Afişi">
+        <img src="../assets/cinema-poster.jpg" alt="Derin & Bora Sinema Afişi" class="poster-img">
+        <div class="poster-shade"></div>
+
+        <div class="poster-top">
+          <span class="laurel">✦ ÖZEL GÖSTERİM • 2027 ✦</span>
+          <p class="credits-top">BAŞROLLERDE: DERİN &amp; BORA</p>
+        </div>
+
+        <div class="poster-bottom">
+          <h1 class="film-title">Bizim <em>Hikâyemiz</em></h1>
+          <p class="billing-block">TEK GECE • 11 EYLÜL 2027 • VAKKO HOTEL SUMMA, BOĞAZ</p>
+          <button class="amber-btn" id="enterPremiereBtn" type="button">GÖSTERİME GİR →</button>
+        </div>
+      </section>
+
+      <!-- PREMIERE DETAILS & TICKET GENERATOR -->
+      <div class="cinema-scroll">
+        <header class="cn-header">
+          <a href="../index.html" class="cn-back">← Vitrin</a>
+          <span>GALA • 11.09.27</span>
+        </header>
+
+        <div class="cn-hero-still">
+          <img src="../assets/cinema-poster.jpg" alt="Derin & Bora">
+          <div class="still-overlay">
+            <span>TEK SEANS • 19:30</span>
+            <h2>Derin <em>&amp;</em> Bora</h2>
+          </div>
+        </div>
+
+        <section class="cn-section">
+          <p class="cn-copy">
+            Koltuklarınız ayrıldı. Patlamış mısır yok ama şahane bir akşam yemeği, soğuk içecekler ve sabaha kadar müzik var. Gelin, birlikte kutlayalım.
+          </p>
+
+          <div class="cn-cd">
+            <div><strong id="cdDays">--</strong><span>GÜN</span></div>
+            <div><strong id="cdHours">--</strong><span>SAAT</span></div>
+            <div><strong id="cdMins">--</strong><span>DK</span></div>
+            <div><strong id="cdSecs">--</strong><span>SN</span></div>
+          </div>
+
+          <button class="amber-btn full" id="calBtn" type="button">Seansı Takvime Ekle</button>
+        </section>
+
+        <section class="cn-section">
+          <span class="cn-tag">PERDE AKIŞI</span>
+          <div class="acts">
+            <div><span>19:30</span><p><strong>1. Perde:</strong> Terasta Karşılama &amp; Nikâh</p></div>
+            <div><span>20:45</span><p><strong>2. Perde:</strong> Mum Işığında Akşam Yemeği</p></div>
+            <div><span>22:30</span><p><strong>Final:</strong> Müzik, Dans &amp; Gece Yarısı</p></div>
+          </div>
+
+          <div class="cn-venue">
+            <h3>Vakko Hotel Summa, Çengelköy</h3>
+            <p>Kuleli Cd. No:43, Çengelköy, Üsküdar / İstanbul</p>
+            <div class="cn-btn-row">
+              <a class="amber-btn" href="https://maps.google.com/?q=Cengelkoy+Istanbul" target="_blank" rel="noopener">Harita ↗</a>
+              <button class="cn-outline" id="copyBtn" type="button">Adresi Kopyala</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Personalized Cinema Ticket RSVP -->
+        <section class="cn-section">
+          <span class="cn-tag">BİLETİNİZİ AYIRTIN</span>
+          <form id="cinemaForm" class="cn-form">
+            <input type="text" id="cName" placeholder="Adınız Soyadınız" required>
+            <div class="seat-row">
+              <button type="button" class="seat-choice active" data-s="1 Koltuk">1 Kişi</button>
+              <button type="button" class="seat-choice" data-s="2 Koltuk">2 Kişi</button>
+              <button type="button" class="seat-choice" data-s="Gelemiyorum">Gelemiyorum</button>
+            </div>
+            <button type="submit" class="amber-btn full">Biletimi Oluştur</button>
+          </form>
+
+          <div class="ticket-stub hidden" id="ticketStub">
+            <div class="stub-head">
+              <span>ADMIT ONE • GALA</span>
+              <span id="stubSeat">KOLTUK A12</span>
+            </div>
+            <strong id="stubGuest"></strong>
+            <small id="stubInfo"></small>
+          </div>
+        </section>
+
+        <footer class="cn-footer">
+          DERİN &amp; BORA • İSTANBUL 2027
+        </footer>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="../shared/invite-utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>33 RPM Plak — Melis & Can | Premium Albüm Davetiye</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="studio-backdrop" aria-hidden="true">
+    <div class="studio-meta">
+      <span class="studio-tag">KONSEPT 07 / PREMİUM • 33 RPM PLAK</span>
+      <h2>Velvet Vinyl LP</h2>
+      <p>Zümrüt kadife ve altın varak plak kapağı, kayarak çıkan vinil açılışı ve Side A / Side B çift yüzlü albüm yapısı.</p>
+      <a href="../index.html" class="studio-back-link">← Koleksiyona Dön</a>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <main class="phone-frame" id="phoneFrame">
+
+      <!-- VINYL SLEEVE OPENING -->
+      <section class="sleeve-cover" id="sleeveCover" aria-label="Plak Kapağı">
+        <div class="lp-assembly" id="lpAssembly">
+          <!-- Peeking Vinyl Disc -->
+          <div class="vinyl-record" aria-hidden="true">
+            <div class="vinyl-label">
+              <span>33⅓ RPM</span>
+              <strong>M &amp; C</strong>
+            </div>
+          </div>
+
+          <!-- Front Album Sleeve -->
+          <div class="album-jacket">
+            <div class="jacket-top">
+              <span>STEREO LP • 007</span>
+              <span>2027</span>
+            </div>
+            <div class="jacket-center">
+              <span class="jacket-kicker">İLK BASKI • ÖZEL KAYIT</span>
+              <h1>Melis <em>&amp;</em> Can</h1>
+              <p>Esma Sultan Yalısı • 02 Ekim 2027</p>
+            </div>
+            <div class="jacket-bottom">
+              <span>SIDE A: TÖREN</span>
+              <span>SIDE B: KUTLAMA</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="gold-btn" id="pullVinylBtn" type="button">PLAĞI ÇIKAR &amp; BAŞLAT</button>
+      </section>
+
+      <!-- GATEFOLD LP INTERFACE -->
+      <div class="lp-app">
+        <header class="lp-header">
+          <a href="../index.html" class="lp-back">← Vitrin</a>
+          <span class="lp-cat">LP-2027 • MELİS &amp; CAN</span>
+          <button class="play-pill" id="audioToggleBtn" type="button">▶ Çal</button>
+        </header>
+
+        <!-- Turntable & Timecode Strip -->
+        <section class="turntable-strip">
+          <div class="mini-disc" id="miniDisc" aria-hidden="true">
+            <div class="mini-disc-center">M&amp;C</div>
+          </div>
+          <div class="timecode-box">
+            <span class="tc-label">GALAYA KALAN SÜRE</span>
+            <div class="tc-digits">
+              <strong id="cdDays">--</strong>:<strong id="cdHours">--</strong>:<strong id="cdMins">--</strong>:<strong id="cdSecs">--</strong>
+            </div>
+            <small>GÜN : SAAT : DK : SN</small>
+          </div>
+        </section>
+
+        <!-- Side A / Side B Switcher -->
+        <div class="side-switcher">
+          <button type="button" class="side-btn active" data-side="A">SIDE A — PARÇA LİSTESİ</button>
+          <button type="button" class="side-btn" data-side="B">SIDE B — MEKÂN &amp; LCV</button>
+        </div>
+
+        <!-- SIDE A: TRACKLIST (EVENING FLOW) -->
+        <section class="side-pane" id="sideA">
+          <p class="side-intro">Gecenin her anı bir plak kaydı gibi özenle seçildi. Detay için parçaya dokunun:</p>
+
+          <div class="tracklist">
+            <button type="button" class="track active" data-detail="Boğaz rıhtımında caz triosu eşliğinde soğuk şampanya ve karşılama.">
+              <span class="t-num">A1</span>
+              <span class="t-name">Karşılama &amp; Caz Trio</span>
+              <span class="t-time">19:00</span>
+            </button>
+            <button type="button" class="track" data-detail="Tarihi duvarların arasında, gün batımının son ışıklarıyla nikâh töreni.">
+              <span class="t-num">A2</span>
+              <span class="t-name">Nikâh Merasimi</span>
+              <span class="t-time">20:00</span>
+            </button>
+            <button type="button" class="track" data-detail="Şefin tadım menüsü ve ardından ilk dansımızla pistin açılışı.">
+              <span class="t-num">A3</span>
+              <span class="t-name">Akşam Yemeği &amp; İlk Dans</span>
+              <span class="t-time">21:00</span>
+            </button>
+            <button type="button" class="track" data-detail="Vinil DJ seti, imza kokteyller ve gece yarısı ikramları.">
+              <span class="t-num">A4</span>
+              <span class="t-name">Gece Yarısı Plak Seti</span>
+              <span class="t-time">23:15</span>
+            </button>
+          </div>
+
+          <div class="liner-note-box" id="trackDetail">
+            Boğaz rıhtımında caz triosu eşliğinde soğuk şampanya ve karşılama.
+          </div>
+
+          <button class="cream-btn" id="calBtn" type="button">Tarihi Takvime Kaydet (.ics)</button>
+        </section>
+
+        <!-- SIDE B: VENUE + LIVE SONG REQUEST & RSVP -->
+        <section class="side-pane hidden" id="sideB">
+          <div class="venue-liner">
+            <span class="v-tag">KAYIT STÜDYOSU / MEKÂN</span>
+            <h2>Esma Sultan Yalısı</h2>
+            <p>Muallim Naci Cd. No:20, Ortaköy, Beşiktaş / İstanbul</p>
+            <div class="v-btns">
+              <a class="cream-btn" href="https://maps.google.com/?q=Esma+Sultan+Yalisi+Istanbul" target="_blank" rel="noopener">Harita ↗</a>
+              <button class="outline-gold-btn" id="copyBtn" type="button">Kopyala</button>
+            </div>
+          </div>
+
+          <form id="vinylForm" class="vinyl-form">
+            <span class="v-tag">B-SIDE LCV &amp; İSTEK PARÇA</span>
+            <input type="text" id="vName" placeholder="Adınız Soyadınız" required>
+            <input type="text" id="vSong" placeholder="Gece çalsın istediğiniz şarkı..." required>
+            <button type="submit" class="gold-btn full">Katılımı Onayla &amp; Plağa Ekle</button>
+          </form>
+
+          <ul class="request-list" id="requestList"></ul>
+        </section>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="../shared/invite-utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Özel Baskı — Defne & Kerem | Editoryal Gazete Davetiye</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Desktop Studio Backdrop -->
+  <aside class="studio-backdrop" aria-hidden="true">
+    <div class="studio-meta">
+      <span class="studio-tag">KONSEPT 01 / EDİTORYAL GAZETE</span>
+      <h2>The Wedding Edition</h2>
+      <p>İsviçre tipografi düzeni, gazete kâğıdı dokusu ve katlanan ön sayfa açılışıyla zamansız, sade bir özel baskı.</p>
+      <a href="../index.html" class="studio-back-link">← Koleksiyona Dön</a>
+    </div>
+  </aside>
+
+  <!-- 9:16 Mobile Frame -->
+  <div class="stage">
+    <main class="phone-frame" id="phoneFrame">
+
+      <!-- FOLDED FRONT-PAGE COVER OVERLAY -->
+      <section class="edition-cover" id="editionCover" aria-label="Özel Baskı Kapağı">
+        <div class="cover-top-bar">
+          <span>İSTANBUL</span>
+          <span>NO. 01</span>
+          <span>19 HAZİRAN 2027</span>
+        </div>
+
+        <div class="cover-masthead">
+          <p class="cover-kicker">ÖZEL EK • DÜĞÜN BASKISI</p>
+          <h1 class="cover-title">DEFNE<br><span class="italic-amp">&amp;</span> KEREM</h1>
+        </div>
+
+        <div class="cover-editorial-box">
+          <div class="cover-graphic" aria-hidden="true">
+            <svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0.5" y="0.5" width="239" height="119" stroke="#161513" stroke-opacity="0.2"/>
+              <line x1="0" y1="60" x2="240" y2="60" stroke="#161513" stroke-opacity="0.15"/>
+              <circle cx="96" cy="60" r="34" stroke="#161513" stroke-width="1.2"/>
+              <circle cx="144" cy="60" r="34" stroke="#B63A2A" stroke-width="1.2"/>
+              <text x="120" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#161513" letter-spacing="2">19.06.27</text>
+            </svg>
+          </div>
+          <p class="cover-lead">“İki şehir, yedi yıl, tek bir akşam. Tüm dostlarımızı Boğaz’a bakan bu özel geceye davet ediyoruz.”</p>
+        </div>
+
+        <button class="tear-strip-btn" id="openEditionBtn" type="button">
+          <span class="tear-dots"></span>
+          <span class="tear-label">BASKIYI AÇ</span>
+          <span class="tear-arrow">↓</span>
+        </button>
+      </section>
+
+      <!-- MAIN BROADSHEET CONTENT -->
+      <div class="paper-scroll" id="paperScroll">
+        <!-- Sticky Mini Header -->
+        <header class="paper-header">
+          <a href="../index.html" class="mini-home" title="Vitrine Dön">←</a>
+          <span class="mini-title">DEFNE &amp; KEREM • ÖZEL BASKI</span>
+          <span class="mini-issue">SAYI 01</span>
+        </header>
+
+        <!-- Masthead Section -->
+        <article class="section masthead-section">
+          <div class="dateline">
+            <span>CUMARTESİ, 19 HAZİRAN 2027</span>
+            <span class="dot">•</span>
+            <span>SAAT 19:00</span>
+          </div>
+          <h1 class="headline">EVLENİYORUZ.</h1>
+          <p class="subhead">Ailelerimizin ve en yakın dostlarımızın şahitliğinde, yeni bir bölümü birlikte açıyoruz.</p>
+
+          <div class="editorial-stats">
+            <div class="stat-cell">
+              <span class="stat-label">TARİH</span>
+              <strong class="stat-value">19 Haz</strong>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">MEKAN</span>
+              <strong class="stat-value">Sait Halim Paşa</strong>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">ŞEHİR</span>
+              <strong class="stat-value">Yeniköy, İST</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- Countdown Ticker -->
+        <section class="section countdown-section">
+          <div class="section-rule">
+            <span>GERİ SAYIM</span>
+            <span>KALAN SÜRE</span>
+          </div>
+          <div class="ticker-grid">
+            <div class="ticker-item"><span id="cdDays">--</span><small>GÜN</small></div>
+            <div class="ticker-item"><span id="cdHours">--</span><small>SAAT</small></div>
+            <div class="ticker-item"><span id="cdMins">--</span><small>DK</small></div>
+            <div class="ticker-item"><span id="cdSecs">--</span><small>SN</small></div>
+          </div>
+          <button class="ink-btn full" id="addCalBtn" type="button">Takvime Kaydet (.ics)</button>
+        </section>
+
+        <!-- Two-Column Families & Program -->
+        <section class="section columns-section">
+          <div class="section-rule">
+            <span>AİLELER &amp; AKIŞ</span>
+            <span>SÜTUN 02</span>
+          </div>
+
+          <div class="two-col">
+            <div class="col">
+              <span class="col-kicker">AİLELERİMİZ</span>
+              <p class="family-line"><strong>Zeynep &amp; Hakan</strong><br>ARSLAN</p>
+              <p class="family-line"><strong>Meral &amp; Selim</strong><br>YILMAZ</p>
+            </div>
+            <div class="col border-left">
+              <span class="col-kicker">AKŞAM AKIŞI</span>
+              <ul class="mini-schedule">
+                <li><span>19:00</span> Karşılama &amp; Kokteyl</li>
+                <li><span>20:00</span> Nikâh Merasimi</li>
+                <li><span>20:45</span> Akşam Yemeği</li>
+                <li><span>22:30</span> Müzik &amp; Dans</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Venue / Map Clipping -->
+        <section class="section venue-section">
+          <div class="section-rule">
+            <span>KONUM BİLGİSİ</span>
+            <span>41.1213° N</span>
+          </div>
+          <h2 class="venue-name">Sait Halim Paşa Yalısı</h2>
+          <p class="venue-addr">Köybaşı Cd. No:83, Yeniköy, Sarıyer / İstanbul</p>
+
+          <div class="action-pair">
+            <a class="ink-btn" href="https://maps.google.com/?q=Sait+Halim+Pasa+Yalisi+Istanbul" target="_blank" rel="noopener">Haritada Aç ↗</a>
+            <button class="outline-btn" id="copyAddrBtn" type="button">Adresi Kopyala</button>
+          </div>
+        </section>
+
+        <!-- Reader RSVP Coupon -->
+        <section class="section rsvp-section">
+          <div class="coupon-box">
+            <div class="coupon-head">
+              <span>KATILIM KUPONU (LCV)</span>
+              <span>✂ KESİNİZ</span>
+            </div>
+            <p class="coupon-note">Lütfen 1 Haziran 2027’ye kadar katılım durumunuzu bildirin.</p>
+
+            <form id="rsvpForm" class="rsvp-form">
+              <input type="text" id="guestName" placeholder="Adınız Soyadınız" required>
+              <div class="rsvp-toggle">
+                <button type="button" class="toggle-opt active" data-status="Katılıyorum">Katılıyorum</button>
+                <button type="button" class="toggle-opt" data-status="Katılamıyorum">Katılamıyorum</button>
+              </div>
+              <div class="rsvp-row">
+                <select id="guestCount" aria-label="Kişi Sayısı">
+                  <option value="1">1 Kişi</option>
+                  <option value="2" selected>2 Kişi</option>
+                  <option value="3">3 Kişi</option>
+                  <option value="4">4 Kişi</option>
+                </select>
+                <button type="submit" class="ink-btn accent">Yanıtı Gönder</button>
+              </div>
+            </form>
+            <div class="rsvp-confirm hidden" id="rsvpConfirm"></div>
+          </div>
+        </section>
+
+        <footer class="paper-footer">
+          <p>DEFNE ARSLAN &amp; KEREM YILMAZ — İSTANBUL 2027</p>
+        </footer>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="../shared/invite-utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

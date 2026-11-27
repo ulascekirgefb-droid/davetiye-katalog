@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Akdeniz Yazı — Zeynep & Emre | Suluboya Kartpostal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="studio-backdrop" aria-hidden="true">
+    <div class="studio-meta">
+      <span class="studio-tag">KONSEPT 13 / VİRAL • AKDENİZ SULUBOYA</span>
+      <h2>Ege Kartpostalı</h2>
+      <p>Özel suluboya limon dalları ve Ege kemeri illüstrasyonu, 3B ters çevrilen kartpostal açılışı ve sıcak yaz enerjisi.</p>
+      <a href="../index.html" class="studio-back-link">← Koleksiyona Dön</a>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <main class="phone-frame" id="phoneFrame">
+
+      <!-- 3D FLIPPING POSTCARD CONTAINER -->
+      <div class="postcard-scene" id="postcardScene">
+        <div class="postcard-inner" id="postcardInner">
+
+          <!-- FRONT: WATERCOLOR POSTCARD -->
+          <section class="postcard-face postcard-front" aria-label="Kartpostal Ön Yüzü">
+            <img src="../assets/amalfi-watercolor.jpg" alt="Akdeniz Suluboya İllüstrasyonu" class="art-bg">
+            <div class="front-content">
+              <div class="stamp-pill">EGE • YAZ 2027</div>
+              <div class="front-center">
+                <p class="front-kicker">EVLENİYORUZ</p>
+                <h1>Zeynep <em>&amp;</em> Emre</h1>
+                <p class="front-date">03 TEMMUZ 2027 • ALAÇATI</p>
+              </div>
+              <button class="cobalt-btn" id="flipFrontBtn" type="button">KARTPOSTALI ÇEVİR ↻</button>
+            </div>
+          </section>
+
+          <!-- BACK: POSTCARD DETAILS & RSVP -->
+          <section class="postcard-face postcard-back" aria-label="Kartpostal Arka Yüzü">
+            <header class="pc-header">
+              <a href="../index.html" class="pc-link">← Vitrin</a>
+              <button type="button" class="pc-link flip-back" id="flipBackBtn">↻ Ön Yüz</button>
+            </header>
+
+            <div class="pc-scroll">
+              <div class="pc-top-row">
+                <div>
+                  <span class="pc-tag">ALAÇATI’DAN SEVGİLERLE</span>
+                  <h2 class="pc-names">Zeynep &amp; Emre</h2>
+                </div>
+                <div class="vintage-stamp">
+                  <span>03 TEM</span>
+                  <strong>2027</strong>
+                </div>
+              </div>
+
+              <p class="pc-note">
+                Güneş batarken limon ve zeytin ağaçlarının altında buluşuyoruz. Rahat giyinin, bolca sohbet edip sabaha kadar dans edeceğiz!
+              </p>
+
+              <!-- Countdown -->
+              <div class="sun-cd">
+                <div><strong id="cdDays">--</strong><span>Gün</span></div>
+                <div><strong id="cdHours">--</strong><span>Saat</span></div>
+                <div><strong id="cdMins">--</strong><span>Dk</span></div>
+                <div><strong id="cdSecs">--</strong><span>Sn</span></div>
+              </div>
+
+              <!-- Event Card -->
+              <div class="pc-info-box">
+                <div class="info-line"><span>Tarih</span><strong>3 Temmuz 2027, Cumartesi • 18:30</strong></div>
+                <div class="info-line"><span>Mekân</span><strong>The Stay Warehouse, Alaçatı</strong></div>
+                <div class="info-line"><span>Akış</span><strong>18:30 Kokteyl · 19:30 Nikâh · 20:30 Yemek</strong></div>
+              </div>
+
+              <div class="pc-btn-row">
+                <button class="cobalt-btn" id="calBtn" type="button">Takvime Ekle</button>
+                <a class="cobalt-outline" href="https://maps.google.com/?q=The+Stay+Warehouse+Alacati" target="_blank" rel="noopener">Haritada Aç ↗</a>
+              </div>
+
+              <!-- Warm Casual RSVP -->
+              <form id="amalfiForm" class="pc-form">
+                <span class="pc-tag">ORADA OLACAK MISINIZ?</span>
+                <input type="text" id="aName" placeholder="Adınız Soyadınız" required>
+                <div class="pc-choices">
+                  <button type="button" class="a-choice active" data-v="Tabii ki oradayım!">Oradayım!</button>
+                  <button type="button" class="a-choice" data-v="Maalesef gelemiyorum">Gelemiyorum</button>
+                </div>
+                <button type="submit" class="cobalt-btn">Kartpostalı Gönder</button>
+              </form>
+              <p class="a-confirm hidden" id="aConfirm"></p>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="../shared/invite-utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

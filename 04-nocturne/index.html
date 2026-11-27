@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Nocturne Galeri — Selin & Arda | Gece Davetiyesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="studio-backdrop" aria-hidden="true">
+    <div class="studio-meta">
+      <span class="studio-tag">KONSEPT 04 / NOCTURNE GALERİ</span>
+      <h2>Nocturne Exhibition</h2>
+      <p>Karanlık modda galeri estetiği, interaktif ışık açılışı, kıyafet renk paleti ve sinematik tipografi.</p>
+      <a href="../index.html" class="studio-back-link">← Koleksiyona Dön</a>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <main class="phone-frame" id="phoneFrame">
+
+      <!-- SPOTLIGHT CURTAIN COVER -->
+      <section class="nocturne-cover" id="nocturneCover" aria-label="Gece Kapağı">
+        <div class="spotlight-layer" id="spotlightLayer"></div>
+
+        <div class="cover-top">
+          <span>NO. 04</span>
+          <span>18 . 09 . 2027</span>
+        </div>
+
+        <div class="cover-center">
+          <p class="cover-eyebrow">BİR GECE SERGİSİ GİBİ</p>
+          <h1 class="cover-names">Selin<br><em>&amp;</em> Arda</h1>
+          <p class="cover-place">SAKIP SABANCI MÜZESİ • EMİRGAN</p>
+        </div>
+
+        <button class="light-trigger" id="openLightBtn" type="button">
+          <span class="ring"></span>
+          <span>IŞIĞI YAK &amp; GİR</span>
+        </button>
+      </section>
+
+      <!-- MAIN GALLERY SCROLL -->
+      <div class="gallery-scroll" id="galleryScroll">
+        <header class="gallery-header">
+          <a href="../index.html" class="g-back">←</a>
+          <span>SELİN &amp; ARDA • 2027</span>
+          <span class="g-dot"></span>
+        </header>
+
+        <!-- Hero -->
+        <section class="g-section g-hero">
+          <span class="g-tag">AKŞAM DAVETİ</span>
+          <h1 class="g-title">Selin <em>&amp;</em> Arda</h1>
+          <p class="g-sub">18 Eylül 2027 Cumartesi, 20:00. Siyahın zarafetinde, Boğaz ışıkları altında buluşuyoruz.</p>
+
+          <div class="g-countdown">
+            <div><strong id="cdDays">--</strong><span>GÜN</span></div>
+            <div><strong id="cdHours">--</strong><span>SAAT</span></div>
+            <div><strong id="cdMins">--</strong><span>DK</span></div>
+            <div><strong id="cdSecs">--</strong><span>SN</span></div>
+          </div>
+
+          <button class="ivory-btn" id="calBtn" type="button">Takvime Kaydet (.ics)</button>
+        </section>
+
+        <!-- Interactive Dress Code Swatches -->
+        <section class="g-section">
+          <div class="g-head">
+            <span>KIYAFET PALETİ</span>
+            <span>BLACK TIE</span>
+          </div>
+          <p class="g-desc">Gecenin atmosferine uyum için önerilen tonlar (detay için dokunun):</p>
+          <div class="swatch-row">
+            <button type="button" class="swatch active" data-note="Obsidyen Siyah — Smokin veya uzun gece elbisesi" style="--sw:#121215"></button>
+            <button type="button" class="swatch" data-note="Kömür Antrasit — Mat ipek ve yün dokular" style="--sw:#2D2E33"></button>
+            <button type="button" class="swatch" data-note="Şampanya Taş — Yumuşak saten vurgular" style="--sw:#D8CEBE"></button>
+            <button type="button" class="swatch" data-note="Koyu Bordo — Minimalist aksesuar dokunuşu" style="--sw:#6E262B"></button>
+          </div>
+          <p class="swatch-caption" id="swatchCaption">Obsidyen Siyah — Smokin veya uzun gece elbisesi</p>
+        </section>
+
+        <!-- Accordion Program -->
+        <section class="g-section">
+          <div class="g-head">
+            <span>GECENİN BÖLÜMLERİ</span>
+            <span>3 PERDE</span>
+          </div>
+          <div class="accordion">
+            <details open>
+              <summary><span>01</span> Karşılama &amp; Teras Kokteyli <em>20:00</em></summary>
+              <p>Müze terasında canlı yaylı kuartet eşliğinde karşılama.</p>
+            </details>
+            <details>
+              <summary><span>02</span> Nikâh &amp; Gala Yemeği <em>21:00</em></summary>
+              <p>Fıstıklı Teras’ta nikâh töreni ve tadım menüsü.</p>
+            </details>
+            <details>
+              <summary><span>03</span> Nocturne After Hours <em>23:30</em></summary>
+              <p>Plak seti, imza kokteyller ve gece yarısı kutlaması.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- Venue -->
+        <section class="g-section">
+          <div class="g-head">
+            <span>KONUM</span>
+            <span>EMİRGAN</span>
+          </div>
+          <h2 class="g-venue">Sakıp Sabancı Müzesi</h2>
+          <p class="g-addr">Sakıp Sabancı Cd. No:42, Emirgan, Sarıyer / İstanbul</p>
+          <div class="g-btn-pair">
+            <a class="ivory-btn" href="https://maps.google.com/?q=Sakip+Sabanci+Muzesi+Istanbul" target="_blank" rel="noopener">Haritada Aç ↗</a>
+            <button class="wire-btn" id="copyBtn" type="button">Adresi Kopyala</button>
+          </div>
+        </section>
+
+        <!-- Minimal RSVP + Song Request -->
+        <section class="g-section">
+          <div class="g-head">
+            <span>KATILIM &amp; PLAK LİSTESİ</span>
+            <span>LCV</span>
+          </div>
+          <form id="nocturneForm" class="g-form">
+            <input type="text" id="gName" placeholder="Adınız Soyadınız" required>
+            <input type="text" id="gSong" placeholder="Bu gece çalsın istediğiniz bir parça (opsiyonel)">
+            <button type="submit" class="crimson-btn">Katılımı Onayla</button>
+          </form>
+          <p class="g-confirm hidden" id="gConfirm"></p>
+        </section>
+
+        <footer class="g-footer">
+          SELİN &amp; ARDA — NOCTURNE 2027
+        </footer>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="../shared/invite-utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

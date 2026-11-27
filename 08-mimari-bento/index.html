@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mimari Bento — Ekin & Kuzey | Modern Galeri Davetiye</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="studio-backdrop" aria-hidden="true">
+    <div class="studio-meta">
+      <span class="studio-tag">KONSEPT 08 / MODERN • MİMARİ BENTO</span>
+      <h2>Klein Blue Pavilyon</h2>
+      <p>Kinetik 4 panelli mimari kepenk açılışı, Klein Mavisi vurgular ve modüler bento ızgara düzeniyle çağdaş tasarım.</p>
+      <a href="../index.html" class="studio-back-link">← Koleksiyona Dön</a>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <main class="phone-frame" id="phoneFrame">
+
+      <!-- KINETIC 4-SLAT ARCHITECTURAL SHUTTER -->
+      <section class="shutter-grid" id="shutterGrid" aria-label="Mimari Kepenk Açılışı">
+        <div class="slat s1"><span>01</span></div>
+        <div class="slat s2"><span>02</span></div>
+        <div class="slat s3"><span>03</span></div>
+        <div class="slat s4"><span>04</span></div>
+
+        <div class="shutter-overlay-ui" id="shutterUi">
+          <span class="arch-code">PROJE // EK-2027</span>
+          <h1>EKİN<br>KUZEY</h1>
+          <p>24 EKİM 2027 • İSTANBUL MODERN</p>
+          <button class="klein-btn" id="openShutterBtn" type="button">PAVİLYONU AÇ →</button>
+        </div>
+      </section>
+
+      <!-- MODULAR BENTO GRID APP -->
+      <div class="bento-app">
+        <header class="bento-header">
+          <a href="../index.html" class="b-home">← VİTRİN</a>
+          <span class="b-badge">EK / 2027</span>
+        </header>
+
+        <!-- Bento Row 1: Monogram + Klein Countdown -->
+        <div class="bento-grid">
+          <div class="tile tile-mono">
+            <span class="t-tag">DAVET</span>
+            <h1>Ekin<br>&amp; Kuzey</h1>
+            <small>24.10.2027 • PAZAR</small>
+          </div>
+
+          <div class="tile tile-klein">
+            <span class="t-tag light">KALAN</span>
+            <strong class="big-days" id="cdDays">--</strong>
+            <span class="sub-days">GÜN</span>
+            <div class="sub-hms"><em id="cdHours">--</em>:<em id="cdMins">--</em>:<em id="cdSecs">--</em></div>
+          </div>
+
+          <!-- Wide Info Tile -->
+          <div class="tile tile-wide">
+            <div>
+              <span class="t-tag">SAAT &amp; MEKÂN</span>
+              <strong>18:30 — İstanbul Modern, Karaköy</strong>
+            </div>
+            <button class="mini-cal" id="calBtn" type="button">+ .ICS</button>
+          </div>
+        </div>
+
+        <!-- Interactive Blueprint Module Tabs -->
+        <div class="module-tabs">
+          <button type="button" class="m-tab active" data-mod="program">01 AKIŞ</button>
+          <button type="button" class="m-tab" data-mod="konum">02 KONUM</button>
+          <button type="button" class="m-tab" data-mod="lcv">03 LCV</button>
+        </div>
+
+        <!-- Module 01: Program -->
+        <section class="module-pane" id="mod-program">
+          <div class="spec-row"><span>18:30</span><div><strong>Teras Karşılama</strong><small>Boğaz manzaralı karşılama &amp; aperatif</small></div></div>
+          <div class="spec-row"><span>19:30</span><div><strong>Nikâh Töreni</strong><small>Ana galeri salonunda tören</small></div></div>
+          <div class="spec-row"><span>20:30</span><div><strong>Modern Tadım Menüsü</strong><small>Şef masası &amp; kutlama</small></div></div>
+          <div class="spec-row"><span>22:30</span><div><strong>Elektronik &amp; Nu-Disco Set</strong><small>Gece yarısına kadar dans</small></div></div>
+        </section>
+
+        <!-- Module 02: Location -->
+        <section class="module-pane hidden" id="mod-konum">
+          <div class="coord-box">
+            <span>41.0261° N, 28.9830° E</span>
+            <h3>İstanbul Modern Sanat Müzesi</h3>
+            <p>Kılıçali Paşa Mah. Tophane İskele Cd. No:1/1, Beyoğlu / İstanbul</p>
+            <div class="mod-actions">
+              <a class="klein-btn" href="https://maps.google.com/?q=Istanbul+Modern+Karakoy" target="_blank" rel="noopener">Haritada Aç ↗</a>
+              <button class="black-outline" id="copyBtn" type="button">Adresi Kopyala</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Module 03: RSVP + Seating Vibe Selector -->
+        <section class="module-pane hidden" id="mod-lcv">
+          <form id="bentoForm" class="bento-form">
+            <input type="text" id="bName" placeholder="Adınız Soyadınız" required>
+            <span class="t-tag">MASA TERCİHİNİZ</span>
+            <div class="zone-grid">
+              <button type="button" class="zone-btn active" data-zone="Sahne Önü">Sahne Önü</button>
+              <button type="button" class="zone-btn" data-zone="Boğaz Terası">Boğaz Terası</button>
+              <button type="button" class="zone-btn" data-zone="Sakin Köşe">Sakin Köşe</button>
+            </div>
+            <button type="submit" class="klein-btn full">LCV KAYDET →</button>
+          </form>
+          <p class="b-confirm hidden" id="bConfirm"></p>
+        </section>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="../shared/invite-utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

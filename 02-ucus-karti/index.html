@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Biniş Kartı — Lara & Emre | Destinasyon Düğün Davetiyesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="studio-backdrop" aria-hidden="true">
+    <div class="studio-meta">
+      <span class="studio-tag">KONSEPT 02 / BİNİŞ KARTI</span>
+      <h2>Boarding Pass: Alaçatı</h2>
+      <p>Destinasyon düğünleri için perfore bilet yırtma açılışı, uçuş panosu geri sayımı ve dijital check-in deneyimi.</p>
+      <a href="../index.html" class="studio-back-link">← Koleksiyona Dön</a>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <main class="phone-frame" id="phoneFrame">
+
+      <!-- PERFORATED BOARDING PASS COVER -->
+      <section class="boarding-cover" id="boardingCover" aria-label="Biniş Kartı Kapağı">
+        <div class="ticket-top">
+          <div class="ticket-airline">
+            <span class="dot-live"></span>
+            <span>ÖZEL UÇUŞ • LE-2027</span>
+            <span class="class-tag">FIRST CLASS</span>
+          </div>
+
+          <div class="route-display">
+            <div class="airport">
+              <span class="code">IST</span>
+              <small>İSTANBUL</small>
+            </div>
+            <div class="route-line" aria-hidden="true">
+              <span class="dash"></span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+              </svg>
+              <span class="dash"></span>
+            </div>
+            <div class="airport right">
+              <span class="code">ALA</span>
+              <small>ALAÇATI</small>
+            </div>
+          </div>
+
+          <div class="passenger-block">
+            <span class="field-lbl">YOLCU / DAVETLİ</span>
+            <h1 class="couple-title">Lara &amp; Emre</h1>
+            <p class="couple-sub">Yeni bir hayata birlikte havalanıyoruz.</p>
+          </div>
+
+          <div class="ticket-meta-grid">
+            <div>
+              <span class="field-lbl">TARİH</span>
+              <strong>10 TEM 2027</strong>
+            </div>
+            <div>
+              <span class="field-lbl">KAPI</span>
+              <strong>18:30</strong>
+            </div>
+            <div>
+              <span class="field-lbl">KOLTUK</span>
+              <strong>VIP-01</strong>
+            </div>
+          </div>
+
+          <div class="stamp-badge" id="stampBadge">ONAYLANDI</div>
+        </div>
+
+        <!-- Perforation Divider with Notches -->
+        <div class="perforation">
+          <span class="notch left"></span>
+          <span class="perf-line"></span>
+          <span class="notch right"></span>
+        </div>
+
+        <!-- Tear-Off Stub -->
+        <div class="ticket-stub" id="ticketStub">
+          <div class="barcode" aria-hidden="true"></div>
+          <button class="tear-btn" id="tearTicketBtn" type="button">
+            <span>BİLETİ YIRT &amp; BİNİŞE GEÇ</span>
+            <span class="tear-icon">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- MAIN INVITATION VIEW -->
+      <div class="flight-scroll" id="flightScroll">
+        <header class="flight-header">
+          <a href="../index.html" class="back-pill" title="Vitrine Dön">←</a>
+          <span class="flight-code">UÇUŞ LE-2027 • IST → ALA</span>
+          <span class="status-pill">AÇIK</span>
+        </header>
+
+        <!-- Hero Card -->
+        <section class="panel hero-panel">
+          <span class="eyebrow">DESTİNASYON DÜĞÜNÜ</span>
+          <h1 class="hero-names">Lara &amp; Emre</h1>
+          <p class="hero-copy">10 Temmuz 2027 Cumartesi akşamı, Ege rüzgârı eşliğinde Alaçatı’da buluşuyoruz.</p>
+
+          <!-- Split-Flap Countdown -->
+          <div class="flap-board">
+            <div class="flap-cell"><strong id="cdDays">--</strong><span>GÜN</span></div>
+            <div class="flap-cell"><strong id="cdHours">--</strong><span>SAAT</span></div>
+            <div class="flap-cell"><strong id="cdMins">--</strong><span>DK</span></div>
+            <div class="flap-cell"><strong id="cdSecs">--</strong><span>SN</span></div>
+          </div>
+
+          <button class="brass-btn" id="calBtn" type="button">Uçuşu Takvime Ekle (.ics)</button>
+        </section>
+
+        <!-- Itinerary -->
+        <section class="panel">
+          <div class="panel-head">
+            <span>UÇUŞ PLANI</span>
+            <span>4 DURAK</span>
+          </div>
+          <ol class="itinerary">
+            <li>
+              <span class="time">18:30</span>
+              <div>
+                <strong>Karşılama &amp; Hoş Geldiniz Kokteyli</strong>
+                <p>Avluda soğuk içecekler ve akustik karşılama</p>
+              </div>
+            </li>
+            <li>
+              <span class="time">19:30</span>
+              <div>
+                <strong>Gün Batımı Nikâhı</strong>
+                <p>Zeytin ağaçlarının altında evet diyoruz</p>
+              </div>
+            </li>
+            <li>
+              <span class="time">20:30</span>
+              <div>
+                <strong>Ege Sofrası &amp; Kutlama</strong>
+                <p>Açık hava uzun masa akşam yemeği</p>
+              </div>
+            </li>
+            <li>
+              <span class="time">23:00</span>
+              <div>
+                <strong>After Party</strong>
+                <p>DJ performansı ve gece yarısı ikramları</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Venue & Coordinates -->
+        <section class="panel">
+          <div class="panel-head">
+            <span>VARIŞ NOKTASI</span>
+            <span>38.2836° N</span>
+          </div>
+          <h2 class="dest-name">Alavya, Alaçatı</h2>
+          <p class="dest-addr">Yeni Mecidiye Mah. 3005 Sok. No:6, Çeşme / İzmir</p>
+          <div class="dress-chip">KIYAFET KODU: EGE ŞIKLIĞI • KETEN &amp; DOĞAL TONLAR</div>
+
+          <div class="btn-row">
+            <a class="light-btn" href="https://maps.google.com/?q=Alavya+Alacati+Izmir" target="_blank" rel="noopener">Haritada Aç ↗</a>
+            <button class="ghost-btn" id="copyLocBtn" type="button">Adresi Kopyala</button>
+          </div>
+        </section>
+
+        <!-- Digital Check-In (RSVP) -->
+        <section class="panel">
+          <div class="panel-head">
+            <span>ONLINE CHECK-IN</span>
+            <span>LCV</span>
+          </div>
+          <form id="checkinForm" class="checkin-form">
+            <input type="text" id="paxName" placeholder="Adınız Soyadınız" required>
+            <div class="seat-select">
+              <button type="button" class="seat-opt active" data-guests="1">1 Yolcu</button>
+              <button type="button" class="seat-opt" data-guests="2">2 Yolcu</button>
+              <button type="button" class="seat-opt" data-guests="3">3+ Yolcu</button>
+            </div>
+            <input type="text" id="paxNote" placeholder="Notunuz veya özel menü tercihi (opsiyonel)">
+            <button type="submit" class="brass-btn">Check-In Tamamla</button>
+          </form>
+
+          <div class="checkin-pass hidden" id="checkinPass">
+            <div class="pass-top">
+              <span>CHECK-IN ONAYLANDI</span>
+              <span id="passRef">#LE27</span>
+            </div>
+            <strong id="passGuestName"></strong>
+            <small id="passMeta"></small>
+          </div>
+        </section>
+
+        <footer class="flight-footer">
+          LARA &amp; EMRE • ALAÇATI 2027
+        </footer>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="../shared/invite-utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

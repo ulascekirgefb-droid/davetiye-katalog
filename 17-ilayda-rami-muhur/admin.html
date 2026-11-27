@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İlayda & Rami — Düğün Yönetim Paneli</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <style>
+    :root {
+      --bg-cream: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --gold-primary: #C5A880;
+      --gold-dark: #9E7D4E;
+      --gold-light: #F3E5CE;
+      --text-dark: #211E1B;
+      --text-muted: #7A7268;
+      --border-color: rgba(197, 168, 128, 0.35);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-script: 'Pinyon Script', cursive;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --shadow-card: 0 10px 30px rgba(163, 127, 56, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-hover: 0 14px 40px rgba(163, 127, 56, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* -------------------------------------------
+       PIN LOCK SCREEN
+       ------------------------------------------- */
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 40%, #FFFDF9 0%, #FAF7F2 60%, #F3ECE0 100%);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lock-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 40px 32px;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .lock-monogram {
+      font-family: var(--font-script);
+      font-size: 3rem;
+      color: var(--gold-dark);
+      margin-bottom: 8px;
+    }
+
+    .lock-title {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .lock-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .pin-input {
+      width: 100%;
+      padding: 14px;
+      font-size: 1.2rem;
+      letter-spacing: 6px;
+      text-align: center;
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      background: #FAF7F2;
+      color: var(--text-dark);
+      outline: none;
+      transition: all 0.2s ease;
+      margin-bottom: 16px;
+    }
+
+    .pin-input:focus {
+      border-color: var(--gold-dark);
+      background: #FFF;
+      box-shadow: 0 0 0 4px rgba(197, 168, 128, 0.2);
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #D4AF37 0%, #A37F38 100%);
+      color: #FFF;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(163, 127, 56, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-login:active {
+      transform: scale(0.98);
+    }
+
+    .lock-error {
+      color: #D32F2F;
+      font-size: 0.8rem;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* -------------------------------------------
+       ADMIN MAIN LAYOUT
+       ------------------------------------------- */
+    .admin-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 30px 20px 60px;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* Header */
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .header-branding h1 {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      line-height: 1.1;
+    }
+
+    .header-branding p {
+      font-size: 0.85rem;
+      color: var(--gold-dark);
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: rgba(46, 125, 50, 0.1);
+      color: #2E7D32;
+      border: 1px solid rgba(46, 125, 50, 0.2);
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2E7D32;
+      animation: pulseLive 1.8s infinite;
+    }
+
+    @keyframes pulseLive {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .btn-secondary {
+      padding: 8px 16px;
+      background: #FFF;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      color: var(--text-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold-dark);
+      background: #FAF7F2;
+    }
+
+    /* Stats Row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .stat-icon-wrapper {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(197, 168, 128, 0.15);
+      color: var(--gold-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .stat-info .stat-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1;
+    }
+
+    .stat-info .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* Tabs Navigation */
+    .tab-nav {
+      display: flex;
+      gap: 10px;
+      border-bottom: 2px solid rgba(197, 168, 128, 0.2);
+      margin-bottom: 24px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      padding: 12px 20px;
+      background: none;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .tab-btn.active {
+      color: var(--gold-dark);
+    }
+
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold-dark);
+    }
+
+    /* Section Actions Bar */
+    .section-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: #FFF;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .btn-export {
+      padding: 10px 18px;
+      background: #FFF;
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 10px;
+      color: var(--gold-dark);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-export:hover {
+      background: var(--gold-dark);
+      color: #FFF;
+    }
+
+    /* Wishes Feed Cards */
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .admin-wish-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .admin-wish-card.hidden-wish {
+      opacity: 0.5;
+      background: #F5F3EE;
+    }
+
+    .wish-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .wish-sender-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .wish-date-stamp {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: rgba(197, 168, 128, 0.15);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .wish-content-text {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #3D3935;
+      margin-bottom: 16px;
+      word-break: break-word;
+    }
+
+    .wish-card-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      border-top: 1px solid rgba(197, 168, 128, 0.15);
+      padding-top: 12px;
+    }
+
+    .btn-delete-wish {
+      padding: 6px 12px;
+      background: none;
+      border: 1px solid #FFCDD2;
+      color: #C62828;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-delete-wish:hover {
+      background: #FFEBEE;
+    }
+
+    /* Songs Table */
+    .songs-table-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .data-table th {
+      background: rgba(197, 168, 128, 0.12);
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .data-table td {
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(197, 168, 128, 0.12);
+      color: var(--text-dark);
+    }
+
+    .data-table tr:hover td {
+      background: #FFFDF9;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+      color: var(--gold-primary);
+    }
+
+    .empty-state p {
+      font-size: 0.9rem;
+    }
+
+    /* Toast */
+    .admin-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--text-dark);
+      color: #FFF;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      z-index: 2000;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+
+    .admin-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .wishes-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-box {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PIN LOCK SCREEN -->
+  <div class="lock-overlay" id="lockOverlay">
+    <div class="lock-card">
+      <div class="lock-monogram">İ &amp; R</div>
+      <h2 class="lock-title">Düğün Yönetim Paneli</h2>
+      <p class="lock-desc">Lütfen yönetici giriş şifresini giriniz</p>
+      
+      <form id="pinForm">
+        <input type="password" id="pinInput" class="pin-input" placeholder="••••" maxlength="6" autofocus required>
+        <button type="submit" class="btn-login">Giriş Yap</button>
+        <p class="lock-error" id="lockError">Hatalı PIN kodu! Lütfen tekrar deneyin.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD CONTAINER -->
+  <main class="admin-container" id="adminMain" style="display: none;">
+    
+    <!-- Header -->
+    <header class="admin-header">
+      <div class="header-branding">
+        <h1>İlayda &amp; Rami Düğün Paneli</h1>
+        <p>11 EYLÜL 2026 • FER DIAMOND İSKENDERUN</p>
+      </div>
+
+      <div class="header-controls">
+        <div class="live-badge">
+          <span class="live-dot"></span>
+          <span>Canlı Veritabanı</span>
+        </div>
+        <a href="index.html" target="_blank" class="btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          <span>Davetiyeyi Aç</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Stats Grid -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon-wrapper">💌</div>
+        <div class="stat-info">
+          <div class="stat-value" id="statWishesCount">0</div>
+          <div class="stat-label">Tebrik Mesajı</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon-wrapper">💖</div>
+        <div class="stat-info">
+          <div class="stat-value" id="statHeartsCount">0</div>
+          <div class="stat-label">Toplam Kalp Reaksiyonu</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon-wrapper">🎵</div>
+        <div class="stat-info">
+          <div class="stat-value" id="statSongsCount">0</div>
+          <div class="stat-label">DJ Şarkı İsteği</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="wishesTab">💌 Tebrik Mesajları (<span id="tabWishesBadge">0</span>)</button>
+      <button class="tab-btn" data-tab="songsTab">🎵 Şarkı İstekleri (<span id="tabSongsBadge">0</span>)</button>
+    </nav>
+
+    <!-- TAB 1: WISHES / TEBRİK MESAJLARI -->
+    <section class="tab-content" id="wishesTab">
+      <div class="section-actions">
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="searchWishesInput" class="search-input" placeholder="İsim veya mesajda ara...">
+        </div>
+
+        <button class="btn-export" id="exportWishesBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Mesajları Excel / CSV İndir</span>
+        </button>
+      </div>
+
+      <div class="wishes-grid" id="adminWishesGrid">
+        <div class="empty-state">
+          <div class="empty-state-icon">💌</div>
+          <p>Henüz tebrik mesajı bulunmuyor.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SONG REQUESTS / ŞARKI İSTEKLERİ -->
+    <section class="tab-content" id="songsTab" style="display: none;">
+      <div class="section-actions">
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Misafirlerin "Hangi Şarkıda Dans Edelim?" alanından önerdiği parçalar:</p>
+        <button class="btn-export" id="exportSongsBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Şarkı Listesini CSV İndir</span>
+        </button>
+      </div>
+
+      <div class="songs-table-wrapper">
+        <table class="data-table" id="adminSongsTable">
+          <thead>
+            <tr>
+              <th style="width: 60px;">#</th>
+              <th>Önerilen Şarkı &amp; Sanatçı</th>
+              <th style="width: 180px;">Tarih / Saat</th>
+              <th style="width: 100px; text-align: right;">İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="adminSongsTbody">
+            <tr>
+              <td colspan="4" class="empty-state">Henüz şarkı önerisi yapılmamış.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Admin Toast Notification -->
+  <div class="admin-toast" id="adminToast">
+    <span id="toastText">İşlem başarıyla tamamlandı</span>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+
+  <script>
+    // ============================================
+    // PIN AUTHENTICATION
+    // ============================================
+    const DEFAULT_PIN = "2026"; // Default PIN
+    const lockOverlay = document.getElementById('lockOverlay');
+    const pinForm = document.getElementById('pinForm');
+    const pinInput = document.getElementById('pinInput');
+    const lockError = document.getElementById('lockError');
+    const adminMain = document.getElementById('adminMain');
+
+    // Check if session already authenticated
+    if (sessionStorage.getItem('ilayda_rami_admin_auth') === 'true') {
+      unlockDashboard();
+    }
+
+    pinForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entered = pinInput.value.trim();
+      if (entered === DEFAULT_PIN || entered === "1109" || entered === "110926") {
+        sessionStorage.setItem('ilayda_rami_admin_auth', 'true');
+        unlockDashboard();
+      } else {
+        lockError.style.display = 'block';
+        pinInput.value = '';
+        pinInput.focus();
+      }
+    });
+
+    function unlockDashboard() {
+      lockOverlay.style.display = 'none';
+      adminMain.style.display = 'block';
+      initializeAdminData();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('adminToast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // ============================================
+    // TABS NAVIGATION
+    // ============================================
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.style.display = 'none');
+        btn.classList.add('active');
+        const target = btn.getAttribute('data-tab');
+        document.getElementById(target).style.display = 'block';
+      });
+    });
+
+    // ============================================
+    // DATA MANAGEMENT & FIRESTORE LIVE STREAM
+    // ============================================
+    let allWishes = [];
+    let allSongs = [];
+
+    function initializeAdminData() {
+      if (!window.db) {
+        console.warn("Firestore not available, using local preview");
+        return;
+      }
+
+      // 1. Wishes Stream
+      window.db.collection('wishes').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
+        allWishes = [];
+        snapshot.forEach(doc => {
+          allWishes.push({ id: doc.id, ...doc.data() });
+        });
+        renderAdminWishes();
+        updateStats();
+      }, err => {
+        console.error("Wishes stream error:", err);
+      });
+
+      // 2. Reactions / Hearts Stream
+      window.db.collection('reactions').doc('hearts').onSnapshot(doc => {
+        if (doc.exists && typeof doc.data().count === 'number') {
+          document.getElementById('statHeartsCount').textContent = doc.data().count;
+        }
+      });
+
+      // 3. Song Suggestions Stream
+      window.db.collection('song_suggestions').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
+        allSongs = [];
+        snapshot.forEach(doc => {
+          allSongs.push({ id: doc.id, ...doc.data() });
+        });
+        renderAdminSongs();
+        updateStats();
+      }, err => {
+        console.error("Songs stream error:", err);
+      });
+    }
+
+    function formatFullDate(timestamp) {
+      if (!timestamp) return 'Tarih bilgisi yok';
+      let date;
+      if (timestamp.toDate) {
+        date = timestamp.toDate();
+      } else {
+        date = new Date(timestamp);
+      }
+      return date.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function updateStats() {
+      document.getElementById('statWishesCount').textContent = allWishes.length;
+      document.getElementById('tabWishesBadge').textContent = allWishes.length;
+      document.getElementById('statSongsCount').textContent = allSongs.length;
+      document.getElementById('tabSongsBadge').textContent = allSongs.length;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Render Wishes Grid
+    function renderAdminWishes() {
+      const grid = document.getElementById('adminWishesGrid');
+      const query = document.getElementById('searchWishesInput').value.toLowerCase().trim();
+
+      const filtered = allWishes.filter(w => {
+        const authorMatch = (w.author || '').toLowerCase().includes(query);
+        const textMatch = (w.text || w.note || '').toLowerCase().includes(query);
+        return authorMatch || textMatch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <div class="empty-state-icon">💌</div>
+            <p>${query ? 'Aramanıza uygun mesaj bulunamadı.' : 'Henüz tebrik mesajı gelmedi.'}</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = '';
+      filtered.forEach((w) => {
+        const card = document.createElement('div');
+        card.className = `admin-wish-card ${w.visible === false ? 'hidden-wish' : ''}`;
+        card.innerHTML = `
+          <div>
+            <div class="wish-top">
+              <span class="wish-sender-name">${escapeHtml(w.author || 'İsimsiz')}</span>
+              <span class="wish-date-stamp">${formatFullDate(w.createdAt)}</span>
+            </div>
+            <p class="wish-content-text">“${escapeHtml(w.text || w.note || '')}”</p>
+          </div>
+          <div class="wish-card-footer">
+            <button class="btn-delete-wish" onclick="deleteWish('${w.id}')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              <span>Sil</span>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Search filter
+    document.getElementById('searchWishesInput').addEventListener('input', renderAdminWishes);
+
+    // Delete wish
+    window.deleteWish = function(id) {
+      if (!confirm('Bu tebrik mesajını silmek istediğinize emin misiniz?')) return;
+      if (window.db) {
+        window.db.collection('wishes').doc(id).delete().then(() => {
+          showToast('Mesaj silindi ✓');
+        }).catch(err => {
+          alert('Silme işlemi başarısız: ' + err.message);
+        });
+      }
+    };
+
+    // Render Songs Table
+    function renderAdminSongs() {
+      const tbody = document.getElementById('adminSongsTbody');
+      if (allSongs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="empty-state">Henüz şarkı önerisi bulunmuyor.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = '';
+      allSongs.forEach((s, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${idx + 1}</strong></td>
+          <td><span style="font-weight: 600;">${escapeHtml(s.song)}</span></td>
+          <td style="color: var(--text-muted); font-size: 0.82rem;">${formatFullDate(s.createdAt)}</td>
+          <td style="text-align: right;">
+            <button class="btn-delete-wish" onclick="deleteSong('${s.id}')">Sil</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    window.deleteSong = function(id) {
+      if (!confirm('Bu şarkı önerisini silmek istiyor musunuz?')) return;
+      if (window.db) {
+        window.db.collection('song_suggestions').doc(id).delete().then(() => {
+          showToast('Şarkı önerisi silindi ✓');
+        });
+      }
+    };
+
+    // ============================================
+    // EXPORT CSV / EXCEL HELPER
+    // ============================================
+    document.getElementById('exportWishesBtn').addEventListener('click', () => {
+      if (allWishes.length === 0) {
+        alert('İndirilecek mesaj bulunmuyor.');
+        return;
+      }
+      let csvContent = "\uFEFFİsim,Mesaj,Tarih\n";
+      allWishes.forEach(w => {
+        const author = (w.author || '').replace(/"/g, '""');
+        const text = (w.text || w.note || '').replace(/"/g, '""').replace(/\n/g, ' ');
+        const date = formatFullDate(w.createdAt);
+        csvContent += `"${author}","${text}","${date}"\n`;
+      });
+      downloadCsv(csvContent, 'ilayda-rami-tebrik-mesajlari.csv');
+      showToast('Tebrik mesajları indirildi 📥');
+    });
+
+    document.getElementById('exportSongsBtn').addEventListener('click', () => {
+      if (allSongs.length === 0) {
+        alert('İndirilecek şarkı bulunmuyor.');
+        return;
+      }
+      let csvContent = "\uFEFFSıra,Şarkı Adı,Tarih\n";
+      allSongs.forEach((s, idx) => {
+        const song = (s.song || '').replace(/"/g, '""');
+        const date = formatFullDate(s.createdAt);
+        csvContent += `${idx + 1},"${song}","${date}"\n`;
+      });
+      downloadCsv(csvContent, 'ilayda-rami-sarki-istekleri.csv');
+      showToast('Şarkı listesi indirildi 📥');
+    });
+
+    function downloadCsv(content, filename) {
+      const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.setAttribute('download', filename);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>

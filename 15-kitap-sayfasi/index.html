@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Aşk Romanı — İpek & Tuna | Sayfa Çevirmeli Kitap Davetiye</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="studio-backdrop" aria-hidden="true">
+    <div class="studio-meta">
+      <span class="studio-tag">KONSEPT 15 / YARATICI • KİTAP SAYFASI</span>
+      <h2>Birlikte Yeni Bölüm</h2>
+      <p>Parmağınla veya fareyle sağdan sola sürükleyince gerçek bir kitap sayfası gibi kıvrılıp çevrilen 3B dokunsal davetiye.</p>
+      <a href="../index.html" class="studio-back-link">← Koleksiyona Dön</a>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <main class="phone-frame" id="phoneFrame">
+      <header class="book-bar">
+        <a href="../index.html" class="b-back">← Vitrin</a>
+        <span class="b-indicator" id="pageIndicator">KAPAK • 1 / 4</span>
+      </header>
+
+      <!-- INTERACTIVE 3D BOOK STAGE -->
+      <div class="book-stage" id="bookStage">
+        <div class="book-spine" aria-hidden="true"></div>
+        <div class="bookmark-ribbon" aria-hidden="true"></div>
+
+        <!-- SHEET 4 (BOTTOM / FINAL PAGE — RSVP) -->
+        <article class="sheet" data-sheet="3" style="z-index: 1;">
+          <div class="sheet-front paper-page">
+            <span class="chapter-tag">SON SÖZ • LCV</span>
+            <h2 class="chapter-title">Bu Sahnede Yanımızda Ol</h2>
+            <p class="book-prose">Masaları ayarlarken seni de listeye ekleyelim. 1 Ekim’e kadar küçük bir haber vermen yeterli.</p>
+
+            <form id="bookForm" class="book-form">
+              <input type="text" id="bkName" placeholder="Adın Soyadın" required>
+              <div class="bk-choices">
+                <button type="button" class="bk-opt active" data-v="Geliyorum!">Geliyorum!</button>
+                <button type="button" class="bk-opt" data-v="Maalesef gelemiyorum">Gelemiyorum</button>
+              </div>
+              <button type="submit" class="leather-btn">Sayfayı İmzala</button>
+            </form>
+            <p class="bk-confirm hidden" id="bkConfirm"></p>
+
+            <button type="button" class="restart-link" id="restartBookBtn">↺ Kapağa Dön</button>
+          </div>
+        </article>
+
+        <!-- SHEET 3 (VENUE & SCHEDULE) -->
+        <article class="sheet" data-sheet="2" style="z-index: 2;">
+          <div class="sheet-front paper-page">
+            <span class="chapter-tag">BÖLÜM II • NEREDE &amp; NE ZAMAN</span>
+            <h2 class="chapter-title">Beykoz Kundura</h2>
+            <p class="book-prose small">Yalıköy Mah. Süreyya İlmen Cd. No:1, Beykoz / İstanbul</p>
+
+            <ul class="book-timeline">
+              <li><span>18:30</span> Bahçede Karşılama &amp; Müzik</li>
+              <li><span>19:30</span> Gün Batımı Nikâhı</li>
+              <li><span>20:30</span> Uzun Masa Yemeği &amp; Dans</li>
+            </ul>
+
+            <div class="book-cd">
+              <div><strong id="cdDays">--</strong><span>Gün</span></div>
+              <div><strong id="cdHours">--</strong><span>Saat</span></div>
+              <div><strong id="cdMins">--</strong><span>Dk</span></div>
+              <div><strong id="cdSecs">--</strong><span>Sn</span></div>
+            </div>
+
+            <div class="bk-actions">
+              <button type="button" class="leather-btn" id="calBtn">Takvime Ekle</button>
+              <a class="paper-outline" href="https://maps.google.com/?q=Beykoz+Kundura+Istanbul" target="_blank" rel="noopener">Harita ↗</a>
+            </div>
+
+            <div class="curl-corner" data-flip="next" title="Sayfayı çevir">
+              <span>Çevir →</span>
+            </div>
+          </div>
+          <div class="sheet-back"></div>
+        </article>
+
+        <!-- SHEET 2 (INVITATION STORY) -->
+        <article class="sheet" data-sheet="1" style="z-index: 3;">
+          <div class="sheet-front paper-page">
+            <span class="chapter-tag">BÖLÜM I • DAVETİMİZ</span>
+            <h2 class="chapter-title">İki Hikâye,<br><em>Tek Bir Kitap</em></h2>
+            <p class="book-prose">
+              Yıllardır biriktirdiğimiz güzel anıların en özel sayfasını birlikte açıyoruz.
+              16 Ekim akşamı yanımızda olman, bizimle gülüp dans etmen bu geceyi tamamlayacak.
+            </p>
+            <div class="book-date-pill">16 EKİM 2027 • CUMARTESİ • 18:30</div>
+            <p class="book-sign">— İpek &amp; Tuna</p>
+
+            <div class="curl-corner" data-flip="next" title="Sayfayı çevir">
+              <span>Çevir →</span>
+            </div>
+          </div>
+          <div class="sheet-back"></div>
+        </article>
+
+        <!-- SHEET 1 (HARDCOVER BOOK FRONT) -->
+        <article class="sheet cover-sheet" data-sheet="0" style="z-index: 4;">
+          <div class="sheet-front leather-cover">
+            <div class="gold-border-box">
+              <span class="cover-edition">BİRİNCİ BASKI • 2027</span>
+              <h1 class="cover-book-title">İpek<br><em>&amp;</em><br>Tuna</h1>
+              <div class="cover-ornament">✦</div>
+              <p class="cover-sub">Yeni bir bölüm başlıyor</p>
+              <span class="cover-drag-hint">← SOLA KAYDIR VEYA KÖŞEYE DOKUN</span>
+            </div>
+            <div class="curl-corner light" data-flip="next" title="Kapağı aç">
+              <span>Aç →</span>
+            </div>
+          </div>
+          <div class="sheet-back leather-inside"></div>
+        </article>
+      </div>
+
+      <!-- Bottom Quick Page Controls -->
+      <footer class="book-footer">
+        <button type="button" class="turn-btn" id="prevPageBtn" disabled>← Önceki Sayfa</button>
+        <button type="button" class="turn-btn primary" id="nextPageBtn">Sayfayı Çevir →</button>
+      </footer>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="../shared/invite-utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

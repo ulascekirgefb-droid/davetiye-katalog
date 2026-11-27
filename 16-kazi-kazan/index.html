@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Altın Kazı-Kazan — Naz & Kerem | İnteraktif Davetiye</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="studio-backdrop" aria-hidden="true">
+    <div class="studio-meta">
+      <span class="studio-tag">KONSEPT 16 / YARATICI • KAZI-KAZAN</span>
+      <h2>Altın Varak Kazı-Kazan</h2>
+      <p>Gerçek dokunmatik altın folyo kazıma deneyimi: parmağınla kazıyarak düğün tarihini ortaya çıkar, ardından detayları keşfet.</p>
+      <a href="../index.html" class="studio-back-link">← Koleksiyona Dön</a>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <main class="phone-frame" id="phoneFrame">
+      <header class="sc-header">
+        <a href="../index.html" class="sc-back">← Vitrin</a>
+        <span>NAZ &amp; KEREM</span>
+      </header>
+
+      <div class="sc-scroll">
+        <!-- Hero & Interactive Scratch Card -->
+        <section class="sc-hero">
+          <span class="sc-kicker">EVLENİYORUZ</span>
+          <h1>Naz <em>&amp;</em> Kerem</h1>
+          <p class="sc-sub">Büyük günü görmek için altın folyoyu parmağınla kazı!</p>
+
+          <!-- REAL HTML5 CANVAS SCRATCH FOIL -->
+          <div class="scratch-box" id="scratchBox">
+            <div class="scratch-reveal">
+              <span class="rev-tag">TARİHİ NOT ET</span>
+              <strong>30 EKİM 2027</strong>
+              <p>Cumartesi • 19:00</p>
+              <small>Bosphorus Palace Hotel, Beylerbeyi</small>
+            </div>
+            <canvas id="scratchCanvas" aria-label="Altın Folyoyu Kazıyın"></canvas>
+          </div>
+
+          <button type="button" class="quick-reveal-btn" id="revealAllBtn">Hepsini Aç ✦</button>
+        </section>
+
+        <!-- Details (Unlock with glow once scratched, always readable) -->
+        <section class="sc-card" id="detailsCard">
+          <p class="sc-warm">
+            Bu akşamı birlikte kutlamak, kahkahalar atmak ve güzel anılar biriktirmek için seni aramızda görmek istiyoruz.
+          </p>
+
+          <div class="sc-cd">
+            <div><strong id="cdDays">--</strong><span>Gün</span></div>
+            <div><strong id="cdHours">--</strong><span>Saat</span></div>
+            <div><strong id="cdMins">--</strong><span>Dk</span></div>
+            <div><strong id="cdSecs">--</strong><span>Sn</span></div>
+          </div>
+
+          <div class="sc-btn-row">
+            <button type="button" class="ink-btn" id="calBtn">Takvime Ekle</button>
+            <a class="soft-btn" href="https://maps.google.com/?q=Bosphorus+Palace+Hotel+Istanbul" target="_blank" rel="noopener">Harita ↗</a>
+          </div>
+        </section>
+
+        <!-- Warm Casual RSVP -->
+        <section class="sc-card">
+          <span class="sc-kicker">BİR HABER VER</span>
+          <h2>Bize Katılıyor musun?</h2>
+          <form id="scratchForm" class="sc-form">
+            <input type="text" id="scName" placeholder="Adın Soyadın" required>
+            <div class="sc-choices">
+              <button type="button" class="sc-opt active" data-v="Geliyorum!">Geliyorum!</button>
+              <button type="button" class="sc-opt" data-v="Gelemiyorum">Gelemiyorum</button>
+            </div>
+            <button type="submit" class="ink-btn full">Yanıtı Gönder</button>
+          </form>
+          <p class="sc-confirm hidden" id="scConfirm"></p>
+        </section>
+
+        <footer class="sc-footer">NAZ &amp; KEREM • 30 EKİM 2027</footer>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="../shared/invite-utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

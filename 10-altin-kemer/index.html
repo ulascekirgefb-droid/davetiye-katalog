@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Altın Kemer — Duru & Kaan | Zarf İçi 3 Kartlı Davetiye</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="studio-backdrop" aria-hidden="true">
+    <div class="studio-meta">
+      <span class="studio-tag">KONSEPT 10 / PREMİUM • ALTIN KEMER</span>
+      <h2>Palais d’Or Suit</h2>
+      <p>Gece laciverti zarf içinden yukarı kayarak çıkan inci-altın varak 3 parçalı (Davet · Tören · LCV) düğün davetiye seti.</p>
+      <a href="../index.html" class="studio-back-link">← Koleksiyona Dön</a>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <main class="phone-frame" id="phoneFrame">
+
+      <!-- POCKET FOLDER PULL-OUT OPENING -->
+      <section class="pocket-cover" id="pocketCover" aria-label="Zarf Kapağı">
+        <div class="card-peek" id="cardPeek">
+          <span>DÜĞÜN DAVETİYESİ</span>
+          <strong>Duru &amp; Kaan</strong>
+          <small>28 AĞUSTOS 2027</small>
+        </div>
+
+        <div class="navy-pocket">
+          <div class="pocket-arch"></div>
+          <div class="pocket-crest">D <em>&amp;</em> K</div>
+          <p class="pocket-sub">SİZİN İÇİN HAZIRLANDI</p>
+          <button class="gold-pull-btn" id="pullCardBtn" type="button">DAVETİYEYİ ÇIKAR ↑</button>
+        </div>
+      </section>
+
+      <!-- 3-CARD STATIONERY SUITE (NO WEBSITE SCROLL) -->
+      <div class="suite-shell">
+        <header class="suite-header">
+          <a href="../index.html" class="s-back">←</a>
+          <span>DURU &amp; KAAN • 2027</span>
+          <span class="s-step" id="suiteStep">I / III</span>
+        </header>
+
+        <div class="suite-stage">
+          <!-- CARD I: FORMAL INVITATION -->
+          <article class="suite-card active" data-card="0">
+            <div class="gold-arch-inner">
+              <span class="s-kicker">EVLENİYORUZ</span>
+              <h1 class="engraved-names">DURU<br><em>&amp;</em><br>KAAN</h1>
+              <p class="poetic-verse">
+                “İki kalbin bir ömre söz verdiği bu gecede, sevgimizin ve mutluluğumuzun en güzel tanıkları olarak aramızda bulunmanız bizleri onurlandıracaktır.”
+              </p>
+              <div class="engraved-date">
+                <span>28 AĞUSTOS 2027</span>
+                <small>CUMARTESİ • SAAT 19:30</small>
+              </div>
+              <div class="s-families">
+                <span>Sevgi &amp; Hakan <strong>YILDIRIM</strong></span>
+                <em>·</em>
+                <span>Meltem &amp; Ahmet <strong>ŞAHİN</strong></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD II: CEREMONY & VENUE -->
+          <article class="suite-card" data-card="1">
+            <div class="gold-arch-inner">
+              <span class="s-kicker">TÖREN &amp; MEKÂN</span>
+              <h2 class="venue-engraved">Four Seasons<br>Bosphorus</h2>
+              <p class="venue-line">Çırağan Cd. No:28, Beşiktaş / İstanbul</p>
+
+              <div class="ceremony-rows">
+                <div><span>19:30</span><p>Boğaz Terasında Karşılama</p></div>
+                <div><span>20:30</span><p>Nikâh Merasimi</p></div>
+                <div><span>21:15</span><p>Gala Yemeği &amp; Kutlama</p></div>
+              </div>
+
+              <div class="suite-cd">
+                <div><strong id="cdDays">--</strong><span>GÜN</span></div>
+                <div><strong id="cdHours">--</strong><span>SAAT</span></div>
+                <div><strong id="cdMins">--</strong><span>DK</span></div>
+                <div><strong id="cdSecs">--</strong><span>SN</span></div>
+              </div>
+
+              <div class="s-btn-pair">
+                <button class="navy-btn" id="calBtn" type="button">Takvime Ekle</button>
+                <a class="gold-outline" href="https://maps.google.com/?q=Four+Seasons+Hotel+Istanbul+at+the+Bosphorus" target="_blank" rel="noopener">Harita ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD III: FORMAL RSVP CARD -->
+          <article class="suite-card" data-card="2">
+            <div class="gold-arch-inner">
+              <span class="s-kicker">LÜTFEN CEVAP VERİNİZ</span>
+              <h2 class="venue-engraved">Teşrifiniz<br>Bizleri Mutlu Eder</h2>
+              <p class="rsvp-verse">10 Ağustos 2027’ye kadar katılım durumunuzu paylaşmanızı rica ederiz.</p>
+
+              <form id="suiteForm" class="suite-form">
+                <input type="text" id="pName" placeholder="Adınız Soyadınız" required>
+                <select id="pGuests" aria-label="Katılım">
+                  <option value="1 Kişi — Katılıyorum">1 Kişi — Onur duyarak katılıyorum</option>
+                  <option value="2 Kişi — Katılıyorum" selected>2 Kişi — Onur duyarak katılıyorum</option>
+                  <option value="Katılamıyorum">Ne yazık ki katılamıyorum</option>
+                </select>
+                <button type="submit" class="navy-btn full">LCV Kartını Gönder</button>
+              </form>
+
+              <p class="p-confirm hidden" id="pConfirm"></p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Suite Card Tabs -->
+        <nav class="suite-nav" aria-label="Davetiye Kartları">
+          <button type="button" class="suite-tab active" data-idx="0">I. Davet</button>
+          <button type="button" class="suite-tab" data-idx="1">II. Mekân</button>
+          <button type="button" class="suite-tab" data-idx="2">III. LCV</button>
+        </nav>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="../shared/invite-utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
