@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     InviteUtils.showToast(toast, ok ? 'Adres kopyalandı' : 'Kopyalanamadı');
   });
 
-  let status = 'Geliyorum!';
+  let status = 'Evet';
   const choices = document.querySelectorAll('.choice-btn');
   choices.forEach((c) => {
     c.addEventListener('click', () => {
