@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     InviteUtils.downloadICS({
       title: 'Eda & Ahmet — Düğün',
       description: 'Eda & Ahmet düğün akşamı — İssos Otel Arsuz. 19:00 Kokteyl & Yemek, 20:00 Nikâh, 21:00 Eğlence & Müzik.',
-      location: 'İssos Otel Arsuz, Hatay',
+      location: 'İssos Otel, Arsuz yolu üzeri 12. km, 31100 İskenderun/Hatay',
       startDate: '20261213T160000Z',
       endDate: '20261213T220000Z',
       filename: 'eda-ahmet-dugun.ics'
@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('copyBtn').addEventListener('click', async () => {
-    const ok = await InviteUtils.copyText('İssos Otel Arsuz, Hatay');
+    const ok = await InviteUtils.copyText('İssos Otel, Arsuz yolu üzeri 12. km, 31100 İskenderun/Hatay');
     InviteUtils.showToast(toast, ok ? 'Adres kopyalandı' : 'Kopyalanamadı');
   });
 
