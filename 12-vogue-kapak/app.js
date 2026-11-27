@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const greeting = document.getElementById('guestGreeting');
   const toast = document.getElementById('toast');
 
-  // Optional personalized guest name via URL (?misafir=Ulaş)
+  // Optional personalized guest name via URL (?misafir=Ahmet)
   const params = new URLSearchParams(window.location.search);
   const guest = params.get('misafir');
   if (guest) {
@@ -15,8 +15,8 @@ document.addEventListener('DOMContentLoaded', () => {
     cover.classList.add('opened');
   });
 
-  // Countdown (25 Sep 2027 19:00 UTC+3)
-  InviteUtils.startCountdown('2027-09-25T19:00:00+03:00', {
+  // Countdown (13 Dec 2026 19:00 UTC+3)
+  InviteUtils.startCountdown('2026-12-13T19:00:00+03:00', {
     days: document.getElementById('cdDays'),
     hours: document.getElementById('cdHours'),
     minutes: document.getElementById('cdMins'),
@@ -25,18 +25,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('calBtn').addEventListener('click', () => {
     InviteUtils.downloadICS({
-      title: 'Maya & Emir — Düğün',
-      description: 'Maya & Emir düğün akşamı — Soho House İstanbul.',
-      location: 'Soho House, Meşrutiyet Cd. No:56, Beyoğlu / İstanbul',
-      startDate: '20270925T160000Z',
-      endDate: '20270925T230000Z',
-      filename: 'maya-emir-dugun.ics'
+      title: 'Eda & Ahmet — Düğün',
+      description: 'Eda & Ahmet düğün akşamı — İssos Otel Arsuz. 19:00 Kokteyl & Yemek, 20:00 Nikâh, 21:00 Eğlence & Müzik.',
+      location: 'İssos Otel Arsuz, Hatay',
+      startDate: '20261213T160000Z',
+      endDate: '20261213T220000Z',
+      filename: 'eda-ahmet-dugun.ics'
     });
     InviteUtils.showToast(toast, 'Takvim dosyası indirildi');
   });
 
   document.getElementById('copyBtn').addEventListener('click', async () => {
-    const ok = await InviteUtils.copyText('Soho House, Evliya Çelebi, Meşrutiyet Cd. No:56, Beyoğlu / İstanbul');
+    const ok = await InviteUtils.copyText('İssos Otel Arsuz, Hatay');
     InviteUtils.showToast(toast, ok ? 'Adres kopyalandı' : 'Kopyalanamadı');
   });
 
@@ -57,8 +57,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const name = document.getElementById('vName').value.trim();
     const note = document.getElementById('vNote').value.trim();
     if (!name) return;
-    localStorage.setItem('me_vogue_rsvp', JSON.stringify({ name, status, note }));
-    confirmEl.textContent = `✓ Harika ${name}! "${status}" yanıtını aldık.`;
+    localStorage.setItem('ea_vogue_rsvp', JSON.stringify({ name, status, note }));
+    confirmEl.textContent = `✓ Teşekkürler ${name}! "${status}" yanıtını aldık.`;
     confirmEl.classList.remove('hidden');
     InviteUtils.showToast(toast, 'Yanıtın bize ulaştı');
   });
