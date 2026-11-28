@@ -164,7 +164,15 @@ html, body {
 .cover-sub {
   font-size: 0.84rem;
   font-weight: 300;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 6px;
+}
+
+.cover-meta-line {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
   margin-bottom: 20px;
 }
 
