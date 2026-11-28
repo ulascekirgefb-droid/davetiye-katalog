@@ -319,8 +319,6 @@ html, body {
   height: 1.45em;
   width: auto;
   vertical-align: -0.25em;
-  mix-blend-mode: multiply;
-  filter: contrast(1.15);
 }
 
 .line-icon.wide-icon {
