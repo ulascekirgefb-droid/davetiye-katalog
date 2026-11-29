@@ -107,13 +107,23 @@
         <section class="ed-section">
           <span class="ed-kicker">LCV</span>
           <h3 class="ed-venue">Katılımınızı Bildiriniz</h3>
-          <p class="ed-note">Masa düzenimiz için 13 Aralık’a kadar küçük bir teyit yeterli.</p>
+          <p class="ed-note">Masa düzenimiz için 10 Aralık’a kadar küçük bir teyit yeterli.</p>
 
           <form id="vogueForm" class="ed-form">
             <input type="text" id="vName" placeholder="Adınız Soyadınız" required>
             <div class="choice-row">
               <button type="button" class="choice-btn active" data-val="Evet">Evet</button>
               <button type="button" class="choice-btn" data-val="Hayır">Hayır</button>
+            </div>
+            <div class="guest-count-wrap" id="guestCountWrap">
+              <label for="vCount" class="guest-count-label">Kaç kişi katılacaksınız?</label>
+              <select id="vCount" class="ed-select" aria-label="Kişi Sayısı">
+                <option value="1">1 Kişi</option>
+                <option value="2" selected>2 Kişi</option>
+                <option value="3">3 Kişi</option>
+                <option value="4">4 Kişi</option>
+                <option value="5+">5+ Kişi</option>
+              </select>
             </div>
             <input type="text" id="vNote" placeholder="Çifte kısa bir not veya şarkı isteği (opsiyonel)">
             <button type="submit" class="black-btn">Gönder</button>

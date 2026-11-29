@@ -42,11 +42,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let status = 'Evet';
   const choices = document.querySelectorAll('.choice-btn');
+  const guestCountWrap = document.getElementById('guestCountWrap');
+  const guestCountEl = document.getElementById('vCount');
+
   choices.forEach((c) => {
     c.addEventListener('click', () => {
       choices.forEach((x) => x.classList.remove('active'));
       c.classList.add('active');
       status = c.dataset.val;
+      if (guestCountWrap) {
+        guestCountWrap.classList.toggle('hidden', status !== 'Evet');
+      }
     });
   });
 
@@ -56,9 +62,12 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     const name = document.getElementById('vName').value.trim();
     const note = document.getElementById('vNote').value.trim();
+    const guests = status === 'Evet' && guestCountEl ? guestCountEl.value : '0';
     if (!name) return;
-    localStorage.setItem('ea_vogue_rsvp', JSON.stringify({ name, status, note }));
-    confirmEl.textContent = `✓ Teşekkürler ${name}! "${status}" yanıtını aldık.`;
+    localStorage.setItem('ea_vogue_rsvp', JSON.stringify({ name, status, guests, note }));
+    confirmEl.textContent = status === 'Evet'
+      ? `✓ Teşekkürler ${name}! Katılımınız (${guests} kişi) kaydedildi.`
+      : `✓ Teşekkürler ${name}! Yanıtınızı aldık.`;
     confirmEl.classList.remove('hidden');
     InviteUtils.showToast(toast, 'Yanıtın bize ulaştı');
   });

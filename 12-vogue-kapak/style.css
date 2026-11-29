@@ -355,14 +355,31 @@ html, body {
 .ghost-btn { background: transparent; color: var(--black); border: 1px solid var(--black); }
 
 .ed-form { display: flex; flex-direction: column; gap: 10px; }
-.ed-form input {
+.ed-form input, .ed-select {
   width: 100%;
   background: #FFF;
   border: 1px solid var(--line);
   padding: 12px 14px;
   font-family: var(--font-sans);
   font-size: 0.88rem;
+  color: var(--black);
   outline: none;
+}
+
+.guest-count-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.guest-count-wrap.hidden {
+  display: none;
+}
+
+.guest-count-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
 }
 
 .choice-btn {
