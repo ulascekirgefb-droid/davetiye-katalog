@@ -124,14 +124,12 @@
               <button type="button" class="choice-btn" data-val="Hayır">Hayır</button>
             </div>
             <div class="guest-count-wrap" id="guestCountWrap">
-              <label for="vCount" class="guest-count-label">Kaç kişi katılacaksınız?</label>
-              <select id="vCount" class="ed-select" aria-label="Kişi Sayısı">
-                <option value="1">1 Kişi</option>
-                <option value="2" selected>2 Kişi</option>
-                <option value="3">3 Kişi</option>
-                <option value="4">4 Kişi</option>
-                <option value="5+">5+ Kişi</option>
-              </select>
+              <span class="guest-count-label">KİŞİ SAYISI</span>
+              <div class="stepper-control" role="group" aria-label="Kişi Sayısı">
+                <button type="button" class="step-btn" id="decGuestBtn" aria-label="Azalt">−</button>
+                <span class="step-val" id="guestCountVal">2</span>
+                <button type="button" class="step-btn" id="incGuestBtn" aria-label="Artır">+</button>
+              </div>
             </div>
             <input type="text" id="vNote" placeholder="Çifte kısa bir not veya şarkı isteği (opsiyonel)">
             <button type="submit" class="black-btn">Gönder</button>

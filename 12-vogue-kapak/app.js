@@ -71,9 +71,27 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   let status = 'Evet';
+  let guestCount = 2;
   const choices = document.querySelectorAll('.choice-btn');
   const guestCountWrap = document.getElementById('guestCountWrap');
-  const guestCountEl = document.getElementById('vCount');
+  const guestCountVal = document.getElementById('guestCountVal');
+  const decGuestBtn = document.getElementById('decGuestBtn');
+  const incGuestBtn = document.getElementById('incGuestBtn');
+
+  if (decGuestBtn && incGuestBtn && guestCountVal) {
+    decGuestBtn.addEventListener('click', () => {
+      if (guestCount > 1) {
+        guestCount--;
+        guestCountVal.textContent = String(guestCount);
+      }
+    });
+    incGuestBtn.addEventListener('click', () => {
+      if (guestCount < 10) {
+        guestCount++;
+        guestCountVal.textContent = String(guestCount);
+      }
+    });
+  }
 
   choices.forEach((c) => {
     c.addEventListener('click', () => {
@@ -92,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     const name = document.getElementById('vName').value.trim();
     const note = document.getElementById('vNote').value.trim();
-    const guests = status === 'Evet' && guestCountEl ? guestCountEl.value : '0';
+    const guests = status === 'Evet' ? String(guestCount) : '0';
     if (!name) return;
     localStorage.setItem('ea_vogue_rsvp', JSON.stringify({ name, status, guests, note }));
     confirmEl.textContent = status === 'Evet'

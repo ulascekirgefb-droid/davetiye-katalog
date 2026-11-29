@@ -368,8 +368,11 @@ html, body {
 
 .guest-count-wrap {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  background: #FFF;
+  border: 1px solid var(--line);
+  padding: 8px 14px;
 }
 
 .guest-count-wrap.hidden {
@@ -377,9 +380,45 @@ html, body {
 }
 
 .guest-count-label {
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
   color: var(--muted);
+}
+
+.stepper-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.step-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--black);
+  font-size: 1rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.step-btn:hover, .step-btn:active {
+  background: var(--black);
+  color: #FFF;
+  border-color: var(--black);
+}
+
+.step-val {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  min-width: 24px;
+  text-align: center;
+  color: var(--black);
 }
 
 .choice-btn {
