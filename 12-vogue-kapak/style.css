@@ -424,3 +424,49 @@ html, body {
   white-space: nowrap;
 }
 .toast.visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* Minimal Vogue Music FAB */
+.music-fab {
+  position: absolute;
+  bottom: 20px;
+  right: 18px;
+  z-index: 35;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(17, 17, 17, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.music-fab:active { transform: scale(0.92); }
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+
+.eq-bars i {
+  display: block;
+  width: 2.5px;
+  height: 4px;
+  background: #FFF;
+  border-radius: 2px;
+  transition: height 0.2s;
+}
+
+.music-fab.playing .eq-bars i:nth-child(1) { animation: eqPulse 0.85s ease-in-out infinite; }
+.music-fab.playing .eq-bars i:nth-child(2) { animation: eqPulse 0.65s ease-in-out 0.15s infinite; }
+.music-fab.playing .eq-bars i:nth-child(3) { animation: eqPulse 0.95s ease-in-out 0.3s infinite; }
+
+@keyframes eqPulse {
+  0%, 100% { height: 4px; }
+  50% { height: 14px; }
+}

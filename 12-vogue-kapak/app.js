@@ -3,6 +3,35 @@ document.addEventListener('DOMContentLoaded', () => {
   const openBtn = document.getElementById('openIssueBtn');
   const greeting = document.getElementById('guestGreeting');
   const toast = document.getElementById('toast');
+  const bgMusic = document.getElementById('bgMusic');
+  const musicFab = document.getElementById('musicFab');
+
+  function startMusic() {
+    if (!bgMusic) return;
+    bgMusic.volume = 0.7;
+    bgMusic.play().then(() => {
+      if (musicFab) musicFab.classList.add('playing');
+    }).catch(() => {});
+  }
+
+  function toggleMusic() {
+    if (!bgMusic) return;
+    if (bgMusic.paused) {
+      startMusic();
+      InviteUtils.showToast(toast, 'Müzik çalıyor ♪');
+    } else {
+      bgMusic.pause();
+      if (musicFab) musicFab.classList.remove('playing');
+      InviteUtils.showToast(toast, 'Müzik duraklatıldı');
+    }
+  }
+
+  if (musicFab) {
+    musicFab.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMusic();
+    });
+  }
 
   // Optional personalized guest name via URL (?misafir=Ahmet)
   const params = new URLSearchParams(window.location.search);
@@ -13,6 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   openBtn.addEventListener('click', () => {
     cover.classList.add('opened');
+    startMusic();
   });
 
   // Countdown (13 Dec 2026 19:00 UTC+3)
